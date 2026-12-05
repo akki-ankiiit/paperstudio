@@ -1,0 +1,135 @@
+/* Dark (night writing) sheets: one border system.
+   hairline  = faint 1px edge on every card, tile, field and trough
+   rim       = the sheet's own edge, a soft top-lit gradient instead of a bright outline
+   selected  = a clean light ring (the brush stroke is kept, but quieter)
+   Loaded last; the tripled class makes it win over the older night rules. */
+
+.app-screen.app-screen.night :is(.settings-panel, .keepsake, .box-panel) {
+  --edge: #ffffff17;
+  --edge-strong: #ffffff29;
+  --surface: #ffffff0d;
+  --surface-hi: #ffffff1a;
+  --ring: #ece8dc;
+}
+
+/* ---------- The sheet ---------- */
+
+.app-screen.app-screen.night :is(.settings-panel.glass, .keepsake.glass, .box-panel) {
+  border: 0;
+  background: linear-gradient(180deg, #2b2b29d1 0%, #1b1b19e6 100%);
+  box-shadow:
+    inset 0 1px 0 #ffffff26,
+    inset 0 0 0 1px #ffffff12,
+    0 0 0 .5px #000000a6,
+    0 24px 56px -14px #000000b3;
+}
+
+.app-screen.app-screen.night .box-panel { background: linear-gradient(180deg, #30302ddb 0%, #1d1d1beb 100%); }
+
+.app-screen.app-screen.night .settings-backdrop,
+.app-screen.app-screen.night .keepsake-scrim { background: #00000066; }
+
+.app-screen.app-screen.night .sheet-handle,
+.app-screen.app-screen.night .keepsake .grab { background: #ffffff3d; }
+
+/* ---------- Troughs, pills ---------- */
+
+.app-screen.app-screen.night :is(.settings-tabs, .ctl-segmented, .segmented, .keepsake .options, .box-sort) {
+  background: #00000040;
+  box-shadow: inset 0 0 0 1px var(--edge), inset 0 1px 3px #00000059;
+}
+
+.app-screen.app-screen.night :is(.ctl-pill, .segment-pill, .box-sort button[aria-pressed='true']) {
+  background: #ffffff2e;
+  box-shadow: inset 0 1px 0 #ffffff33, inset 0 0 0 1px #ffffff1f, 0 2px 8px #00000066;
+}
+
+/* ---------- Cards, tiles, chips ---------- */
+
+.app-screen.app-screen.night .settings-panel :is(.tile, .env-card, .chip),
+.app-screen.app-screen.night .settings-panel .studio-preview {
+  border: 0;
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--edge);
+}
+
+.app-screen.app-screen.night .settings-panel .ctl-field:has(> .ctl-row),
+.app-screen.app-screen.night .settings-panel .sound-group,
+.app-screen.app-screen.night .keepsake .toggle {
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--edge);
+}
+
+.app-screen.app-screen.night .settings-panel .ctl-row + .ctl-row,
+.app-screen.app-screen.night .settings-panel .ctl-segmented + .ctl-row,
+.app-screen.app-screen.night .settings-panel .ctl-row + .ctl-segmented,
+.app-screen.app-screen.night .settings-panel .sound-row + .sound-row { border-top-color: #ffffff14; }
+
+/* Thumbnails inside tiles get their own faint edge so light papers don't glare */
+.app-screen.app-screen.night .settings-panel :is(.theme-mini, .chip-sheet) { box-shadow: inset 0 0 0 1px #ffffff1f; }
+.app-screen.app-screen.night .settings-panel .thumb img { box-shadow: none; border-radius: 12px; }
+
+/* ---------- Selected: a calm light ring, brush kept but quiet ---------- */
+
+.app-screen.app-screen.night .settings-panel :is(.tile, .env-card, .chip).is-selected {
+  background: var(--surface-hi);
+  box-shadow: inset 0 0 0 1px #ffffff2e;
+  --brush: var(--ring);
+}
+
+.app-screen.app-screen.night .settings-panel :is(.tile, .env-card, .chip).is-selected::after { opacity: .8; border-width: 2.6px 2px 3px 2.3px; }
+
+.app-screen.app-screen.night .settings-panel .ctl-swatch.is-selected { border-color: var(--ring); }
+
+/* ---------- Buttons ---------- */
+
+.app-screen.app-screen.night :is(.settings-panel .pane-done, .settings-panel .preview-button, .keepsake .close, .box-panel .box-icon:not(.spacer), .box-panel .box-data-actions button, .box-panel .slip-trash-actions button, .box-panel .confirm-actions button) {
+  background: #ffffff1a;
+  box-shadow: inset 0 1px 0 #ffffff26, inset 0 0 0 1px #ffffff14, 0 1px 3px #0000004d;
+}
+
+.app-screen.app-screen.night :is(.settings-panel .preview-button:hover, .keepsake .close:hover, .box-panel .box-icon:hover) { background: #ffffff29; }
+
+.app-screen.app-screen.night .keepsake .go,
+.app-screen.app-screen.night .box-panel .new-sheet-plus { box-shadow: inset 0 1px 0 #ffffffb3, 0 6px 16px -8px #000000b3; }
+
+/* ---------- Box ---------- */
+
+.app-screen.app-screen.night .box-panel :is(.box-search, .tab, .tab-input, .slip-rename) {
+  background: #ffffff10;
+  box-shadow: inset 0 0 0 1px var(--edge);
+}
+
+.app-screen.app-screen.night .box-panel .box-search:focus-within { box-shadow: inset 0 0 0 1px #ffffff52; }
+.app-screen.app-screen.night .box-panel .tab[aria-selected='true'] { background: #ffffff2e; box-shadow: inset 0 1px 0 #ffffff33, inset 0 0 0 1px #ffffff1f; }
+.app-screen.app-screen.night .box-panel .tab.add { background: transparent; box-shadow: inset 0 0 0 1px #ffffff1f; }
+
+/* Dashed boxes become solid hairlines: less noise on dark glass */
+.app-screen.app-screen.night .box-panel .new-sheet,
+.app-screen.app-screen.night .box-panel .box-data,
+.app-screen.app-screen.night .box-panel .box-empty {
+  border: 0;
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--edge);
+}
+
+.app-screen.app-screen.night .box-panel .new-sheet:hover { background: var(--surface-hi); }
+.app-screen.night .box-panel .month::after { background: #ffffff1a; }
+
+/* Paper slips keep their stock colour, with a crisp edge and a deeper shadow */
+.app-screen.app-screen.night .box-panel .slip {
+  box-shadow: inset 0 1px 0 #ffffffb3, 0 0 0 1px #00000059, 0 10px 20px -10px #000000b3;
+}
+
+.app-screen.app-screen.night .box-panel .slip::after { background: color-mix(in srgb, var(--slip-paper) 45%, #2a2a28); box-shadow: 0 0 0 1px #00000040; }
+
+.app-screen.app-screen.night .box-panel :is(.slip-menu, .confirm) {
+  background: linear-gradient(180deg, #343432f5, #232321f7);
+  box-shadow: inset 0 1px 0 #ffffff26, inset 0 0 0 1px #ffffff14, 0 18px 40px -12px #000000cc;
+}
+
+.app-screen.app-screen.night .box-panel .slip-menu button:hover,
+.app-screen.app-screen.night .box-panel .slip-menu button:focus-visible { background: #ffffff1a; }
+
+/* The stage behind the machine preview */
+.app-screen.app-screen.night .settings-panel .studio-preview { background: #ffffff0f; }

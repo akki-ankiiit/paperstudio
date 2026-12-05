@@ -1,0 +1,247 @@
+/* Bottom dock: a glass capsule with a sliding highlight behind the active tab.
+   Phone.jsx sets --pill-x, --pill-w and --pill-o on .bottom-nav-primary. */
+
+.bottom-nav {
+  --sans: 'Special Elite', 'Courier New', monospace;
+  position: absolute;
+  z-index: 12;
+  right: max(12px, env(safe-area-inset-right, 0px));
+  bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  isolation: isolate;
+  left: max(12px, env(safe-area-inset-left, 0px));
+}
+
+.bottom-nav-primary {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex: none;
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  min-height: var(--dock-h, 52px);
+  padding: 3px;
+  border: 1px solid #ffffff73;
+  border-radius: calc(var(--dock-h, 52px) / 2);
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--glass-rim, linear-gradient(transparent, transparent)), linear-gradient(170deg, #f6f6f08c 0%, #eceee6a6 100%);
+  box-shadow:
+    inset 0 0 0 .5px #ffffff40,
+    0 0 0 .5px #5a604f26,
+    0 10px 28px -10px #2c322540;
+  -webkit-backdrop-filter: blur(28px) saturate(1.6);
+  backdrop-filter: blur(28px) saturate(1.6);
+  backdrop-filter: var(--glass-refract, blur(28px) saturate(1.6));
+  transition: width 480ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.bottom-nav-pill {
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  left: 0;
+  width: var(--pill-w, 58px);
+  height: 40px;
+  margin-top: -20px;
+  border-radius: 999px;
+  pointer-events: none;
+  opacity: var(--pill-o, 0);
+  transform: translateX(var(--pill-x, 0px));
+  background: linear-gradient(180deg, #ffffff59 0%, #ffffff33 100%);
+  -webkit-backdrop-filter: blur(8px) saturate(1.5);
+  backdrop-filter: blur(8px) saturate(1.5);
+  box-shadow: inset 0 0 0 1px #ffffff73;
+  transition:
+    transform 460ms cubic-bezier(0.34, 1.1, 0.64, 1),
+    width 460ms cubic-bezier(0.34, 1.1, 0.64, 1),
+    opacity 200ms ease-out;
+}
+
+.bottom-nav-primary > button {
+  flex: 1 1 0;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-width: 0;
+  height: 46px;
+  margin: 0;
+  padding: 2px 4px;
+  border-radius: 999px;
+  background: transparent;
+  color: #555a51;
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 13px;
+  white-space: nowrap;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform 160ms cubic-bezier(0.23, 1, 0.32, 1),
+    color 200ms ease-out,
+    opacity 200ms ease-out 240ms;
+}
+
+.bottom-nav .nav-symbol {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 19px;
+  color: #545b4d;
+}
+
+.bottom-nav .nav-symbol > svg {
+  width: 19px;
+  height: 19px;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.bottom-nav-primary > button.active {
+  color: #1d1d1f;
+  font-weight: 500;
+}
+
+.bottom-nav-primary > button.active .nav-symbol {
+  color: #242424;
+}
+
+.bottom-nav-primary > button.active .nav-symbol > svg {
+  stroke-width: 2;
+}
+
+.bottom-nav-primary > button:active {
+  transform: scale(0.94);
+}
+
+.bottom-nav-primary > button:focus-visible {
+  outline: 2px solid #6c715d;
+  outline-offset: -2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .bottom-nav-primary > button:hover:not(.active) {
+    background: #ffffff59;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .bottom-nav-primary {
+    background: #fafbf6;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .bottom-nav-pill {
+    background: #e9e9e9;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bottom-nav-primary > button {
+    transition: none;
+  }
+  .bottom-nav-primary > button:active {
+    transform: none;
+  }
+  .bottom-nav-pill {
+    transition: opacity 120ms linear;
+  }
+}
+
+/* Night writing: a dark, quiet glass so the dock doesn't glow against the dim paper. */
+.app-screen.night .bottom-nav-primary {
+  border-color: #ffffff1f;
+  background: linear-gradient(160deg, #2a2a28b3 0%, #1c1c1ad9 100%);
+  box-shadow:
+    inset 0 1px 1px #ffffff1f,
+    inset 0 -1px 1px #00000040,
+    0 8px 24px #00000066;
+}
+
+.app-screen.night .bottom-nav-pill {
+  background: linear-gradient(180deg, #ffffff1f 0%, #ffffff0f 100%);
+  border: 0;
+  box-shadow: none;
+}
+
+.app-screen.night .bottom-nav-primary > button,
+.app-screen.night .bottom-nav-primary > button.active,
+.app-screen.night .bottom-nav .nav-symbol,
+.app-screen.night .bottom-nav-primary > button.active .nav-symbol {
+  color: #fff;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .app-screen.night .bottom-nav-primary > button:hover:not(.active) {
+    background: #ffffff1a;
+  }
+}
+
+.app-screen.night .dock-reveal {
+  border-color: #ffffff1f;
+  color: #fff;
+  background: linear-gradient(160deg, #2a2a28b3 0%, #1c1c1ad9 100%);
+  box-shadow: inset 0 1px 1px #ffffff1f, 0 8px 24px #00000066;
+}
+
+.bottom-nav .dock-toggle .nav-symbol > svg { stroke-width: 2.2; }
+@media (prefers-reduced-motion: reduce) {
+  .bottom-nav .dock-toggle svg, .bottom-nav .dock-toggle line { transition: none !important; }
+}
+
+/* Closing: the capsule narrows toward its right end until only the chevron is left, as a round glass button.
+   Opening is the same motion in reverse. The tabs fade and fold away first, and return last. */
+.bottom-nav-primary > button:not(.dock-toggle) {
+  min-width: 0;
+  overflow: hidden;
+  transition:
+    flex-grow 480ms cubic-bezier(0.32, 0.72, 0, 1),
+    opacity 220ms ease-out 140ms,
+    transform 160ms cubic-bezier(0.23, 1, 0.32, 1),
+    color 200ms ease-out;
+}
+
+.bottom-nav.is-hidden .bottom-nav-primary { width: var(--dock-h, 52px); }
+
+.bottom-nav.is-hidden .bottom-nav-primary > button:not(.dock-toggle) {
+  flex-grow: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    flex-grow 480ms cubic-bezier(0.32, 0.72, 0, 1),
+    opacity 120ms ease-out,
+    transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.bottom-nav.is-hidden .bottom-nav-pill { opacity: 0; transition: opacity 100ms ease-out; }
+
+.bottom-nav .dock-toggle { flex: 1 1 0; }
+.bottom-nav.is-hidden .dock-toggle { flex: 0 0 calc(var(--dock-h, 52px) - 8px); }
+
+@media (prefers-reduced-motion: reduce) {
+  .bottom-nav-primary, .bottom-nav-primary > button { transition: none !important; }
+}
+
+.bottom-nav.is-hidden .bottom-nav-primary { gap: 0; }
+.bottom-nav.is-hidden .bottom-nav-primary > button:not(.dock-toggle) {
+  flex-basis: 0;
+  width: 0;
+  padding-left: 0;
+  padding-right: 0;
+  margin: 0;
+  border: 0;
+}
+.bottom-nav.is-hidden .bottom-nav-primary { padding-left: 3px; padding-right: 3px; }

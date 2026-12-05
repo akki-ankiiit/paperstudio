@@ -1,0 +1,104 @@
+/* Desktop: the app sits inside an iPhone on a blank page. Phones and narrow windows get the plain full-screen app. */
+@media (min-width: 821px) and (hover: hover) and (pointer: fine) {
+  html, html body { background: #efede8; }
+
+  #root {
+    display: grid;
+    place-items: center;
+    min-height: 100dvh;
+  }
+
+  #root .app-shell {
+    --device-bezel: 6px;
+    position: relative;
+    width: calc(390px + var(--device-bezel) * 2);
+    max-width: calc(390px + var(--device-bezel) * 2);
+    box-sizing: border-box;
+    height: clamp(560px, calc(100dvh - 48px), 868px) !important;
+    margin: 0;
+    padding: var(--device-bezel);
+    border-radius: 60px;
+    background: #0c0c0d;
+    box-shadow:
+      0 0 0 1.5px #3a3a3c,
+      0 0 0 3px #1a1a1b,
+      0 0 0 4px #5a5a5d55,
+      0 40px 80px -20px #2a281e55,
+      0 18px 30px -12px #2a281e40;
+  }
+
+  #root .app-shell > .app-screen {
+    border-radius: 54px;
+    padding-top: 0;
+    --header-h: 96px;
+  }
+
+  #root .app-shell .app-header { padding-top: 36px; }
+
+  /* Dynamic Island */
+  #root .app-shell::after {
+    content: '';
+    position: absolute;
+    z-index: 40;
+    top: calc(var(--device-bezel) + 11px);
+    left: 50%;
+    width: 118px;
+    height: 34px;
+    transform: translateX(-50%);
+    border-radius: 20px;
+    background: #000;
+    pointer-events: none;
+  }
+
+  /* Side buttons */
+  #root .app-shell::before {
+    content: '';
+    position: absolute;
+    left: -5px;
+    top: 150px;
+    width: 4px;
+    height: 56px;
+    border-radius: 2px 0 0 2px;
+    background: #2a2a2c;
+    box-shadow: 0 74px 0 #2a2a2c, 0 -48px 0 -8px #2a2a2c, 387px 28px 0 0 #2a2a2c;
+  }
+
+  /* Concentric corners against the 54px screen: each layer's radius = the layer outside it minus the gap between them.
+     screen 54 -> sheet 34 (gap 20) -> dock 26 (gap 8) -> selected pill 22 (gap 4). */
+  #root .app-shell > .app-screen {
+    --screen-r: 54px;
+    --sheet-r: calc(var(--dock-h, 52px) / 2 + var(--dock-gap, 8px));
+    --sheet-edge: calc(var(--screen-r) - var(--sheet-r));
+  }
+
+  #root .app-screen .settings-panel.glass,
+  #root .app-screen .keepsake.glass,
+  #root .app-screen .box-panel {
+    left: var(--sheet-edge);
+    right: var(--sheet-edge);
+    bottom: var(--sheet-edge);
+    border-radius: var(--sheet-r);
+  }
+
+  #root .app-screen .box-panel { top: 58px; }
+
+  #root .app-screen .bottom-nav {
+    left: calc(var(--sheet-edge) + var(--dock-gap, 8px));
+    right: calc(var(--sheet-edge) + var(--dock-gap, 8px));
+    bottom: calc(var(--sheet-edge) + var(--dock-gap, 8px));
+  }
+
+  #root .app-screen .bottom-nav-primary { max-width: none; }
+  #root .app-screen .bottom-nav-primary > button { padding-left: 0; padding-right: 0; }
+}
+
+@media (min-width: 821px) and (hover: hover) and (pointer: fine) {
+  #root .app-screen .bottom-nav { width: auto; }
+}
+
+@media (min-width: 821px) and (hover: hover) and (pointer: fine) {
+  #root .app-screen .dock-reveal {
+    right: calc(var(--sheet-edge) + var(--dock-gap, 8px));
+    bottom: calc(var(--sheet-edge) + var(--dock-gap, 8px));
+  }
+}

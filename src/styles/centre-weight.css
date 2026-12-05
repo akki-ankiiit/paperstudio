@@ -1,0 +1,130 @@
+/* Heavier Special Elite for every sheet, and labels centred inside their pills. */
+
+.app-screen .settings-panel,
+.app-screen .keepsake,
+.app-screen .box-panel {
+  -webkit-text-stroke: .5px currentColor;
+}
+
+.app-screen .settings-panel .specimen { -webkit-text-stroke: 0; }
+
+/* Special Elite's letters sit ~0.1em above the middle of its line box, so a little extra top padding centres them. */
+.app-screen .box-panel .new-sheet,
+.app-screen .box-panel .box-data-actions button,
+.app-screen .box-panel .slip-trash-actions button,
+.app-screen .box-panel .confirm-actions button,
+.app-screen .settings-panel .pane-done,
+.app-screen .settings-panel .preview-button,
+.app-screen .keepsake .go {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  padding-top: .2em;
+  padding-bottom: 0;
+}
+
+/* Segment switchers: a proper 46px trough, labels centred. */
+.app-screen .settings-panel .settings-tabs,
+.app-screen .settings-panel .ctl-segmented,
+.app-screen .keepsake .options,
+.app-screen .box-panel .box-sort {
+  min-height: 48px;
+  align-items: stretch;
+}
+
+.app-screen .settings-panel .settings-tab,
+.app-screen .settings-panel .ctl-segment,
+.app-screen .keepsake .options button,
+.app-screen .box-panel .box-sort button,
+.app-screen .box-panel .tab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  line-height: 1.1;
+  padding-top: .2em;
+  padding-bottom: 0;
+  text-align: center;
+}
+
+.app-screen .box-panel .tab { min-height: 38px; }
+
+.app-screen .settings-panel .ctl-segment,
+.app-screen .keepsake .options button { flex-direction: column; }
+
+.app-screen .box-panel .box-search { height: 46px; }
+.app-screen .box-panel .box-search input { padding-top: .2em; line-height: 1.2; }
+.app-screen .box-panel .tab-input { padding-top: .2em; }
+
+/* Sound tab segmented controls (Original / Soft / Classic, Bell type) */
+.app-screen .settings-panel .sound-segmented {
+  min-height: 48px;
+  align-items: stretch;
+}
+
+.app-screen .settings-panel .sound-segmented button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: .2em 6px 0;
+  line-height: 1.1;
+  text-align: center;
+}
+
+.app-screen .settings-panel .sound-segmented button > span:not(.segment-pill) {
+  position: relative;
+  display: block;
+}
+
+/* The two-option Bell switcher lives inside a row, so it stays compact but still centred. */
+.app-screen .settings-panel .sound-row .sound-segmented { min-height: 40px; width: 150px; }
+.app-screen .settings-panel .sound-row .sound-segmented button { min-height: 34px; padding: .2em 4px 0; }
+
+/* Concentric corners on every segment switcher: inner radius = outer radius - padding.
+   Trough 48px tall (radius 24) with 3px padding gives 42px pills with radius 21. */
+.app-screen {
+  --seg-h: 48px;
+  --seg-pad: 3px;
+  --seg-r-out: calc(var(--seg-h) / 2);
+  --seg-r-in: calc(var(--seg-r-out) - var(--seg-pad));
+}
+
+.app-screen .settings-panel .settings-tabs,
+.app-screen .settings-panel .ctl-segmented,
+.app-screen .settings-panel .segmented,
+.app-screen .keepsake .options,
+.app-screen .box-panel .box-sort {
+  min-height: var(--seg-h);
+  padding: var(--seg-pad);
+  border-radius: var(--seg-r-out);
+}
+
+.app-screen .settings-panel .settings-tab,
+.app-screen .settings-panel .ctl-segment,
+.app-screen .settings-panel .segmented button,
+.app-screen .keepsake .options button,
+.app-screen .box-panel .box-sort button,
+.app-screen .settings-panel .ctl-pill,
+.app-screen .keepsake .ctl-pill,
+.app-screen .settings-panel .segment-pill {
+  border-radius: var(--seg-r-in);
+}
+
+/* The Bell row's compact switcher: 40px trough (radius 20), 34px pills (radius 17). */
+.app-screen .settings-panel .sound-row .sound-segmented {
+  min-height: 40px;
+  border-radius: 20px;
+}
+.app-screen .settings-panel .sound-row .sound-segmented button,
+.app-screen .settings-panel .sound-row .sound-segmented .segment-pill { border-radius: 17px; }
+
+/* Dock: 52px bar (radius 26), 4px of border + padding all round, so the pill is 44px tall with radius 22. */
+.bottom-nav-primary { padding: 3px; }
+.bottom-nav-pill {
+  height: 44px;
+  margin-top: -22px;
+  border-radius: 22px;
+}
+.bottom-nav-primary > button { height: 44px; border-radius: 22px; }

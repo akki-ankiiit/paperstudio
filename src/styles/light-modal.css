@@ -1,0 +1,143 @@
+/* Day sheets, calmer: a muted frosted surface instead of bright white glass, faint hairline edges,
+   flat low-gloss pills and buttons, and softer text. Loaded last; the tripled class wins over older day rules. */
+
+.app-screen.app-screen.app-screen:not(.night) :is(.settings-panel, .keepsake, .box-panel) {
+  --soft-body: #50534a;
+  --soft-dim: #74776d;
+  --soft-title: #3f423a;
+  --soft-on: #272a23;
+  --edge: #3c3f3524;
+  --surface: #3c3f3510;
+  --surface-hi: #3c3f3517;
+  --ctl-tile: var(--surface);
+  --ctl-bg: #3c3f3512;
+  --ctl-line: #3c3f351f;
+  --ctl-track: #3c3f3526;
+  --ctl-fill: #4d5046;
+  --ctl-switch-off: #3c3f3538;
+}
+
+/* ---------- The sheet ---------- */
+
+.app-screen.app-screen.app-screen:not(.night) :is(.settings-panel.glass, .keepsake.glass, .box-panel) {
+  border: 0;
+  background: linear-gradient(180deg, #e3e2daeb 0%, #d9d8cff0 100%);
+  box-shadow:
+    inset 0 1px 0 #ffffff59,
+    inset 0 0 0 1px #3c3f3517,
+    0 0 0 .5px #3c3f3526,
+    0 22px 48px -16px #2c32254d;
+  -webkit-backdrop-filter: blur(28px) saturate(1.15);
+  backdrop-filter: blur(28px) saturate(1.15);
+}
+
+.app-screen.app-screen.app-screen:not(.night) .box-panel { background: linear-gradient(180deg, #e6e4d8f2 0%, #dddbcdf5 100%); }
+
+.app-screen.app-screen.app-screen:not(.night) .settings-backdrop,
+.app-screen.app-screen.app-screen:not(.night) .keepsake-scrim { background: #1d1d1f4d; }
+
+.app-screen.app-screen.app-screen:not(.night) .sheet-handle,
+.app-screen.app-screen.app-screen:not(.night) .keepsake .grab { background: #3c3f3547; }
+
+/* ---------- Troughs and pills ---------- */
+
+.app-screen.app-screen.app-screen:not(.night) :is(.settings-tabs, .ctl-segmented, .segmented, .keepsake .options, .box-sort) {
+  background: #3c3f3517;
+  box-shadow: inset 0 0 0 1px #3c3f3517, inset 0 1px 2px #3c3f3517;
+}
+
+.app-screen.app-screen.app-screen:not(.night) :is(.ctl-pill, .segment-pill, .box-sort button[aria-pressed='true']) {
+  background: #efeee6;
+  box-shadow: 0 1px 2px #2c32252e, 0 0 0 .5px #3c3f3524;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* ---------- Cards, tiles, chips ---------- */
+
+.app-screen.app-screen.app-screen:not(.night) .settings-panel :is(.tile, .env-card, .chip, .studio-preview),
+.app-screen.app-screen.app-screen:not(.night) .settings-panel .ctl-field:has(> .ctl-row),
+.app-screen.app-screen.app-screen:not(.night) .settings-panel .sound-group,
+.app-screen.app-screen.app-screen:not(.night) .keepsake .toggle {
+  border: 0;
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--edge);
+}
+
+.app-screen.app-screen.app-screen:not(.night) .settings-panel :is(.tile, .env-card, .chip).is-selected {
+  background: var(--surface-hi);
+  box-shadow: inset 0 0 0 1px #3c3f3538;
+  --brush: #4d5046;
+}
+
+.app-screen.app-screen.app-screen:not(.night) .settings-panel :is(.tile, .env-card, .chip).is-selected::after { opacity: .8; border-width: 2.6px 2px 3px 2.2px; }
+.app-screen.app-screen.app-screen:not(.night) .settings-panel :is(.tile, .env-card, .chip).is-selected::before { display: none; }
+.app-screen.app-screen.app-screen:not(.night) .settings-panel .ctl-swatch.is-selected { border-color: #4d5046; }
+
+.app-screen.app-screen.app-screen:not(.night) .settings-panel .ctl-row + .ctl-row,
+.app-screen.app-screen.app-screen:not(.night) .settings-panel .ctl-segmented + .ctl-row,
+.app-screen.app-screen.app-screen:not(.night) .settings-panel .ctl-row + .ctl-segmented,
+.app-screen.app-screen.app-screen:not(.night) .settings-panel .sound-row + .sound-row { border-top-color: #3c3f3517; }
+
+.app-screen.app-screen.app-screen:not(.night) .settings-panel :is(.theme-mini, .chip-sheet) { box-shadow: inset 0 0 0 1px #3c3f3524; }
+
+/* ---------- Controls ---------- */
+
+.app-screen.app-screen.app-screen:not(.night) .settings-panel :is(.ctl-switch, .switch) { box-shadow: none; }
+.app-screen.app-screen.app-screen:not(.night) .settings-panel :is(.ctl-knob, .switch-knob),
+.app-screen.app-screen.app-screen:not(.night) .keepsake .toggle input::after { background: #f4f3ec; box-shadow: 0 1px 3px #2c32254d; }
+
+.app-screen.app-screen.app-screen:not(.night) .settings-panel :is(.ctl-slider, .slider-row) input[type='range']::-webkit-slider-thumb {
+  background: #f4f3ec;
+  box-shadow: 0 1px 4px #2c322547, 0 0 0 .5px #3c3f3524;
+}
+
+/* ---------- Buttons ---------- */
+
+.app-screen.app-screen.app-screen:not(.night) :is(.settings-panel .pane-done, .settings-panel .preview-button, .keepsake .close, .box-panel .box-icon:not(.spacer), .box-panel .box-data-actions button, .box-panel .slip-trash-actions button, .box-panel .confirm-actions button) {
+  background: #efeee6c7;
+  box-shadow: inset 0 0 0 1px #3c3f3517, 0 1px 2px #2c322526;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.app-screen.app-screen.app-screen:not(.night) :is(.settings-panel .preview-button:hover, .keepsake .close:hover, .box-panel .box-icon:hover, .box-panel .box-data-actions button:hover) { background: #f3f2eb; }
+
+.app-screen.app-screen.app-screen:not(.night) .keepsake .go { background: #3f423a; color: #ecebe3; box-shadow: 0 6px 14px -8px #2c322580; }
+
+/* ---------- Box ---------- */
+
+.app-screen.app-screen.app-screen:not(.night) .box-panel :is(.box-search, .tab, .tab-input, .slip-rename) {
+  background: #3c3f3510;
+  box-shadow: inset 0 0 0 1px #3c3f3520;
+}
+
+.app-screen.app-screen.app-screen:not(.night) .box-panel .box-search:focus-within { box-shadow: inset 0 0 0 1px #3c3f3559; }
+.app-screen.app-screen.app-screen:not(.night) .box-panel .tab[aria-selected='true'] { background: #efeee6; box-shadow: 0 1px 2px #2c32252e, 0 0 0 .5px #3c3f3524; }
+.app-screen.app-screen.app-screen:not(.night) .box-panel .tab.add { background: transparent; box-shadow: inset 0 0 0 1px #3c3f3524; }
+
+.app-screen.app-screen.app-screen:not(.night) .box-panel :is(.new-sheet, .box-data, .box-empty) {
+  border: 1.5px dashed #3c3f3538;
+  background: #3c3f3509;
+  box-shadow: none;
+}
+
+.app-screen.app-screen.app-screen:not(.night) .box-panel .new-sheet-plus { background: #3f423a; color: #ecebe3; }
+
+.app-screen.app-screen.app-screen:not(.night) .box-panel .slip {
+  box-shadow: inset 0 1px 0 #ffffff59, 0 0 0 .5px #3c3f3533, 0 1px 1px #2c32251a, 0 8px 16px -12px #2c322566;
+}
+
+.app-screen.app-screen.app-screen:not(.night) .box-panel :is(.slip-menu, .confirm) {
+  background: linear-gradient(180deg, #e9e8e0f7, #dfded5f7);
+  box-shadow: inset 0 0 0 1px #3c3f3517, 0 14px 32px -12px #2c322566;
+}
+
+.app-screen.app-screen.app-screen:not(.night) .box-panel .slip-menu button:hover,
+.app-screen.app-screen.app-screen:not(.night) .box-panel .slip-menu button:focus-visible { background: #3c3f3514; }
+
+/* ---------- Text: softer, with black kept for the selected item ---------- */
+
+.app-screen.app-screen.app-screen:not(.night) :is(.settings-panel.glass, .keepsake.glass, .box-panel) { color: var(--soft-body); --box-ink: var(--soft-body); --box-muted: var(--soft-dim); }
+.app-screen.app-screen.app-screen:not(.night) .settings-panel :is(.pane, .pane.studio),
+.app-screen.app-screen.app-screen:not(.night) .keepsake.glass { --ctl-fg: var(--soft-body); --ctl-dim: var(--soft-dim); }

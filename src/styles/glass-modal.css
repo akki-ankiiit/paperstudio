@@ -1,0 +1,490 @@
+/* Settings sheet, Liquid Glass. Same material as the bottom dock: light frosted glass,
+   a bright specular rim, and a sliding glass pill under the selected segment. */
+
+.app-screen .settings-backdrop {
+  background: #1d1d1f40;
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+}
+
+.app-screen { --dock-h: 52px; --dock-gap: 8px; }
+
+/* Concentric corners: the dock (radius = height / 2) sits inside the sheet with an even gap
+   on three sides, so sheet radius = dock radius + gap. */
+.app-screen .settings-panel.glass {
+  left: calc(max(12px, env(safe-area-inset-left, 0px)) - var(--dock-gap));
+  right: calc(max(12px, env(safe-area-inset-right, 0px)) - var(--dock-gap));
+  bottom: env(safe-area-inset-bottom, 0px);
+  height: min(90%, 720px);
+  padding: 10px 18px 0;
+  border: 1px solid #ffffff73;
+  border-radius: calc(var(--dock-h) / 2 + var(--dock-gap));
+  color: #1d1d1f;
+  background: var(--glass-rim, linear-gradient(transparent, transparent)), linear-gradient(170deg, #f6f6f08c 0%, #eceee6a6 100%);
+  box-shadow:
+    inset 0 0 0 .5px #ffffff40,
+    0 0 0 .5px #5a604f26,
+    0 20px 48px -12px #2c322540;
+  -webkit-backdrop-filter: blur(28px) saturate(1.6);
+  backdrop-filter: blur(28px) saturate(1.6);
+  backdrop-filter: var(--glass-refract, blur(28px) saturate(1.6));
+}
+
+.app-screen .settings-panel.glass::before,
+.app-screen .settings-panel.glass::after { display: none; }
+
+.app-screen .settings-panel .sheet-handle { background: #3c3c4340; }
+
+/* Shared glass pill */
+.app-screen .settings-panel .ctl-pill {
+  position: absolute;
+  z-index: 0;
+  top: 3px;
+  bottom: 3px;
+  left: 0;
+  width: var(--pill-w, 0px);
+  border-radius: 999px;
+  pointer-events: none;
+  opacity: var(--pill-o, 0);
+  transform: translateX(var(--pill-x, 0px));
+  background: #ffffff59;
+  -webkit-backdrop-filter: blur(8px) saturate(1.4);
+  backdrop-filter: blur(8px) saturate(1.4);
+  box-shadow: inset 0 0 0 .5px #ffffff80, 0 1px 2px #2c32251a;
+  transition:
+    transform 520ms cubic-bezier(0.34, 1.12, 0.64, 1),
+    width 520ms cubic-bezier(0.34, 1.12, 0.64, 1),
+    opacity 200ms ease-out;
+}
+
+/* Tabs and segmented controls: fully rounded troughs */
+.app-screen .settings-panel .settings-tabs,
+.app-screen .settings-panel .ctl-segmented,
+.app-screen .settings-panel .segmented {
+  position: relative;
+  isolation: isolate;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  background: #5a604f14;
+  box-shadow: inset 0 0 0 .5px #5a604f1f;
+}
+
+.app-screen .settings-panel .settings-tab,
+.app-screen .settings-panel .ctl-segment,
+.app-screen .settings-panel .segmented button {
+  position: relative;
+  z-index: 1;
+  padding: 9px 4px;
+  border-radius: 999px;
+  background: none;
+  color: #2b2e27;
+  font: 400 12.5px var(--sf);
+  box-shadow: none;
+  transition: color .2s var(--ease-out), transform .16s var(--ease-out);
+}
+
+.app-screen .settings-panel .settings-tab[aria-selected='true'],
+.app-screen .settings-panel .ctl-segment.is-selected,
+.app-screen .settings-panel .segmented button.selected {
+  background: none;
+  color: #000;
+  box-shadow: none;
+}
+
+.app-screen .settings-panel .settings-tab:active,
+.app-screen .settings-panel .ctl-segment:active { transform: scale(.95); }
+
+.app-screen .settings-panel .segment-pill {
+  inset: 0;
+  border-radius: 999px;
+  background: #ffffff59;
+  -webkit-backdrop-filter: blur(8px) saturate(1.4);
+  backdrop-filter: blur(8px) saturate(1.4);
+  box-shadow: inset 0 0 0 .5px #ffffff80, 0 1px 2px #2c32251a;
+}
+
+/* Pane tokens: dark ink on light glass, in every tab including Machine */
+.app-screen .settings-panel .pane,
+.app-screen .settings-panel .pane.studio {
+  --ctl-fg: #1d1d1f;
+  --ctl-dim: #3a3d34;
+  --ctl-line: #3c3c4326;
+  --ctl-track: #78788033;
+  --ctl-fill: #1d1d1f;
+  --ctl-bg: #7676801f;
+  --ctl-tile: #ffffff33;
+  --ctl-tile-line: #ffffff59;
+  --ctl-sel-bg: #ffffff59;
+  --ctl-sel-fg: #1d1d1f;
+  --ctl-switch-off: #78788052;
+  --ctl-focus: #0a84ff;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.app-screen .settings-panel .pane-head h2 {
+  font: 700 24px var(--sf);
+  letter-spacing: -.01em;
+}
+
+.app-screen .settings-panel .pane-done,
+.app-screen .settings-panel .studio .pane-done {
+  height: 36px;
+  padding: 3.5px 18px 0;
+  border-radius: 999px;
+  color: #1d1d1f;
+  font: 600 13.5px var(--sf);
+  background: #ffffff59;
+  -webkit-backdrop-filter: blur(8px) saturate(1.4);
+  backdrop-filter: blur(8px) saturate(1.4);
+  box-shadow: inset 0 0 0 .5px #ffffff80, 0 1px 2px #2c32251a;
+  transition: transform .16s var(--ease-out);
+}
+
+.app-screen .settings-panel .pane-done:active { transform: scale(.94); }
+
+.app-screen .settings-panel .ctl-field-label,
+.app-screen .settings-panel .setting-label {
+  margin: 0 6px 18px;
+  font: 400 12.5px var(--sf);
+  letter-spacing: .01em;
+  text-transform: none;
+  color: var(--ctl-dim);
+}
+
+/* Grouped rows sit in one glass card */
+.app-screen .settings-panel .ctl-field:has(> .ctl-row),
+.app-screen .settings-panel .sound-group {
+  padding: 2px 14px;
+  border: 0;
+  border-radius: 24px;
+  background: #5a604f14;
+  box-shadow: inset 0 0 0 .5px #5a604f1f;
+  overflow: hidden;
+}
+
+
+.app-screen .settings-panel .ctl-field:has(> .ctl-row) > .ctl-field-label { margin: 12px 0 10px; }
+.app-screen .settings-panel .ctl-field:has(> .ctl-row) { padding-top: 0; }
+
+.app-screen .settings-panel .ctl-row { padding: 4px 0; min-height: 46px; }
+
+.app-screen .settings-panel .sound-row {
+  color: inherit;
+  padding: 6px 0;
+}
+
+.app-screen .settings-panel .sound-row + .sound-row { border-top: 1px solid var(--ctl-line); }
+.app-screen .settings-panel .sound-hint { color: var(--ctl-dim); }
+
+/* Switch */
+.app-screen .settings-panel .ctl-switch,
+.app-screen .settings-panel .switch {
+  width: 51px;
+  height: 31px;
+  border-radius: 999px;
+  background: var(--ctl-switch-off);
+  box-shadow: inset 0 0 0 1px #ffffff40;
+}
+
+.app-screen .settings-panel .ctl-switch[data-on='true'],
+.app-screen .settings-panel .switch[data-on='true'] { background: #4f8a66; }
+
+.app-screen .settings-panel .ctl-knob,
+.app-screen .settings-panel .switch-knob {
+  top: 2px;
+  left: 2px;
+  width: 27px;
+  height: 27px;
+  background: #fff;
+  box-shadow: 0 1px 3px #1d1d1f2e;
+}
+
+.app-screen .settings-panel .ctl-switch[data-on='true'] .ctl-knob,
+.app-screen .settings-panel .switch[data-on='true'] .switch-knob { transform: translateX(20px); }
+
+/* Sliders */
+.app-screen .settings-panel .ctl-slider input[type='range']::-webkit-slider-runnable-track,
+.app-screen .settings-panel .slider-row input[type='range']::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--ctl-fill) var(--fill), var(--ctl-track) var(--fill));
+}
+
+.app-screen .settings-panel .ctl-slider input[type='range']::-webkit-slider-thumb,
+.app-screen .settings-panel .slider-row input[type='range']::-webkit-slider-thumb {
+  width: 36px;
+  height: 22px;
+  margin-top: -8px;
+  border: 0;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 1px 4px #1d1d1f33;
+}
+
+.app-screen .settings-panel .ctl-slider input[type='range']::-moz-range-thumb,
+.app-screen .settings-panel .slider-row input[type='range']::-moz-range-thumb {
+  width: 36px;
+  height: 22px;
+  border: 0;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 1px 4px #1d1d1f33;
+}
+
+.app-screen .settings-panel .ctl-slider input[type='range']::-moz-range-track,
+.app-screen .settings-panel .slider-row input[type='range']::-moz-range-track { height: 6px; border-radius: 999px; background: var(--ctl-track); }
+.app-screen .settings-panel .ctl-slider input[type='range']::-moz-range-progress,
+.app-screen .settings-panel .slider-row input[type='range']::-moz-range-progress { height: 6px; border-radius: 999px; background: var(--ctl-fill); }
+
+/* Tiles, chips and cards */
+.app-screen .settings-panel .tile,
+.app-screen .settings-panel .env-card,
+.app-screen .settings-panel .chip {
+  padding: 7px 7px 8px;
+  border-radius: 22px;
+  border: 1px solid var(--ctl-tile-line);
+  background: var(--ctl-tile);
+  box-shadow: none;
+  transition: transform .16s var(--ease-out), box-shadow .2s var(--ease-out), border-color .2s var(--ease-out);
+}
+
+.app-screen .settings-panel .tile:active,
+.app-screen .settings-panel .env-card:active,
+.app-screen .settings-panel .chip:active { transform: scale(.97); }
+
+.app-screen .settings-panel .tile.is-selected,
+.app-screen .settings-panel .env-card.is-selected,
+.app-screen .settings-panel .chip.is-selected {
+  border-color: #1d1d1fb3;
+  background: #ffffff59;
+  box-shadow: none;
+}
+
+.app-screen .settings-panel .thumb img,
+.app-screen .settings-panel .theme-mini,
+.app-screen .settings-panel .chip-sheet { border-radius: 16px; }
+
+.app-screen .settings-panel .studio-preview {
+  border-radius: 26px;
+  background: #ffffff4d;
+  box-shadow: inset 0 0 0 .5px #ffffff73;
+}
+
+.app-screen .settings-panel .specimen {
+  border-radius: 20px;
+  box-shadow: inset 0 0 0 .5px #3c3c4326;
+}
+
+.app-screen .settings-panel .ctl-swatch.is-selected { border: 1px solid #1d1d1fb3; }
+
+.app-screen .settings-panel .preview-button {
+  height: 36px;
+  border-radius: 999px;
+  color: #1d1d1f;
+  background: #ffffff59;
+  -webkit-backdrop-filter: blur(8px) saturate(1.4);
+  backdrop-filter: blur(8px) saturate(1.4);
+  box-shadow: inset 0 0 0 .5px #ffffff80, 0 1px 2px #2c32251a;
+  transition: transform .16s var(--ease-out);
+}
+
+.app-screen .settings-panel .preview-button:hover { background: linear-gradient(180deg, #ffffff80, #ffffff4d); }
+.app-screen .settings-panel .preview-button:active { transform: scale(.95); }
+
+.app-screen .settings-panel .pane button:focus-visible,
+.app-screen .settings-panel .pane input:focus-visible,
+.app-screen .settings-panel .settings-tab:focus-visible { outline-color: #0a84ff; }
+
+@media (prefers-reduced-transparency: reduce) {
+  .app-screen .settings-panel.glass { background: #f6f7f2; -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .settings-panel .ctl-pill { transition: opacity 120ms linear; }
+}
+
+.app-screen .settings-panel .sheet-grab {
+  background: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: none;
+}
+
+/* The dock stays above the sheet, so leave room for it at the end of the scroll. */
+
+
+/* Spacing, and room so selected outlines are never cut by the scroll area. */
+.app-screen .settings-panel .settings-body {
+  margin: 10px -8px 0;
+  padding: 6px 8px calc(var(--dock-h) + var(--dock-gap) * 2 + 16px);
+}
+
+.app-screen .settings-panel .pane-head { margin-bottom: 14px; }
+.app-screen .settings-panel .ctl-field { margin-top: 30px; }
+.app-screen .settings-panel .ctl-field:first-of-type { margin-top: 22px; }
+
+.app-screen .settings-panel .chip-grid,
+.app-screen .settings-panel .env-grid,
+.app-screen .settings-panel .tile-grid { gap: 10px; }
+
+.app-screen .settings-panel .rail-row { gap: 8px; }
+
+.app-screen .settings-panel .tile,
+.app-screen .settings-panel .env-card,
+.app-screen .settings-panel .chip { padding: 10px 10px 16px; gap: 12px; }
+
+.app-screen .settings-panel .ctl-field:has(> .ctl-row),
+.app-screen .settings-panel .sound-group { padding: 4px 16px; }
+
+.app-screen .settings-panel .ctl-row { gap: 14px; font: 400 14px var(--sf); }
+.app-screen .settings-panel .ctl-label small { color: var(--ctl-dim); font-size: 11.5px; }
+.app-screen .settings-panel .ctl-value,
+.app-screen .settings-panel .ctl-note,
+.app-screen .settings-panel .sound-hint { color: var(--ctl-dim); }
+
+.app-screen .settings-panel .tile-label,
+.app-screen .settings-panel .chip-name { font: 400 12.5px var(--sf); color: #1d1d1f; }
+
+.app-screen .settings-panel .sound-row { font: 400 14px var(--sf); padding: 7px 0; }
+.app-screen .settings-panel .settings-tab[aria-selected='true'],
+.app-screen .settings-panel .ctl-segment.is-selected { color: #000; }
+.app-screen .settings-panel .preview-button { font: 400 12.5px var(--sf); }
+
+/* One weight in the typing font: darken instead of thickening so it stays crisp. */
+.app-screen .settings-panel .pane-head h2 { font: 400 24px var(--sf); letter-spacing: 0; }
+
+/* Corners: outer radius = inner radius + padding. */
+.app-screen .settings-panel .tile,
+.app-screen .settings-panel .env-card,
+.app-screen .settings-panel .chip { border-radius: 14px; }
+.app-screen .settings-panel .thumb img,
+.app-screen .settings-panel .theme-mini,
+.app-screen .settings-panel .chip-sheet { border-radius: 6px; }
+
+.app-screen .settings-panel .studio-preview,
+.app-screen .settings-panel .specimen,
+.app-screen .settings-panel .ctl-field:has(> .ctl-row),
+.app-screen .settings-panel .sound-group { border-radius: 14px; }
+
+/* Tabs size to their labels, so the pill hugs each one with equal padding. */
+.app-screen .settings-panel .settings-tabs {
+  display: flex;
+  grid-template-columns: none;
+}
+
+.app-screen .settings-panel .settings-tab {
+  flex: 1 1 auto;
+  padding: 10px 10px;
+  white-space: nowrap;
+  text-align: center;
+}
+
+/* Selecting a segment never changes its weight, so labels don't shift. */
+.app-screen .settings-panel .settings-tab,
+.app-screen .settings-panel .settings-tab[aria-selected='true'],
+.app-screen .settings-panel .ctl-segment,
+.app-screen .settings-panel .ctl-segment.is-selected,
+.app-screen .settings-panel .segmented button,
+.app-screen .settings-panel .segmented button.selected {
+  font-weight: 400;
+}
+
+
+/* Machine previews render after the sheet lands, so the slide never competes with WebGL. */
+.app-screen .settings-panel .studio-wait { min-height: 360px; }
+
+/* Phones: a cheaper blur on the big sheets keeps the slide at full frame rate. */
+@media (pointer: coarse) {
+  .app-screen .settings-panel.glass,
+  .app-screen .keepsake.glass,
+  .app-screen .box-panel {
+    -webkit-backdrop-filter: blur(16px) saturate(1.4) !important;
+    backdrop-filter: blur(16px) saturate(1.4) !important;
+  }
+}
+
+/* Segment switchers (tabs, lamp preset, ribbon, sound, keepsake options): every segment is as wide as
+   its label plus equal padding, so the oval behind the selection hugs the text and grows or shrinks
+   as the selection moves. Spare width is shared out as even gaps between segments. */
+.app-screen.app-screen :is(.settings-panel .settings-tabs, .settings-panel .ctl-segmented, .settings-panel .segmented, .keepsake .options) {
+  display: flex;
+  justify-content: space-between;
+  align-items: stretch;
+  gap: 2px;
+}
+
+.app-screen.app-screen .settings-panel .ctl-segmented { margin: 12px 0 14px; }
+
+.app-screen.app-screen :is(.settings-panel .settings-tab, .settings-panel .ctl-segment, .settings-panel .segmented button, .keepsake .options button) {
+  flex: 0 1 auto;
+  min-width: 0;
+  padding-left: clamp(6px, calc(4.4vw - 6px), 16px);
+  padding-right: clamp(6px, calc(4.4vw - 6px), 16px);
+  white-space: nowrap;
+}
+
+/* A label can never leave its segment: it is clipped with an ellipsis if it ever gets too long. */
+.app-screen.app-screen .settings-panel :is(.ctl-segment, .segmented button) > span:not(.segment-pill) {
+  display: block;
+  max-width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: center;
+}
+
+/* ---------- Card system: outer radius = inner radius + padding ----------
+   Small cards (tiles, chips, env cards, previews): 10px padding + 8px inner = 18px outer.
+   Large cards (grouped rows, specimen, sound group): 14px padding + 8px inner = 22px outer.
+   The gap between a card's contents equals its padding, so spacing follows the same rule. */
+.app-screen.app-screen.app-screen .settings-panel {
+  --card-in: 8px;
+  --card-pad: 10px;
+  --card-r: calc(var(--card-in) + var(--card-pad));
+  --panel-pad: 14px;
+  --panel-r: calc(var(--card-in) + var(--panel-pad));
+}
+
+.app-screen.app-screen.app-screen .settings-panel :is(.tile, .env-card, .chip) {
+  padding: var(--card-pad);
+  gap: var(--card-pad);
+  border-radius: var(--card-r);
+}
+
+/* Labels get their own breathing room, so text never sits on the bottom edge. */
+.app-screen.app-screen.app-screen .settings-panel :is(.tile, .env-card, .chip) :is(.tile-label, .chip-name) {
+  padding: 2px 4px 6px;
+  min-height: 0;
+}
+
+.app-screen.app-screen.app-screen .settings-panel .studio-preview {
+  padding: var(--card-pad);
+  border-radius: var(--card-r);
+}
+
+.app-screen.app-screen.app-screen .settings-panel :is(.thumb, .thumb img, .theme-mini, .chip-sheet, .art-swatch, .studio-img) {
+  border-radius: var(--card-in);
+}
+
+.app-screen.app-screen.app-screen .settings-panel .thumb { overflow: hidden; }
+
+.app-screen.app-screen.app-screen .settings-panel :is(.ctl-field:has(> .ctl-row), .sound-group, .specimen) {
+  padding: var(--panel-pad);
+  border-radius: var(--panel-r);
+}
+
+.app-screen.app-screen.app-screen .settings-panel .ctl-field:has(> .ctl-row) > .ctl-field-label { margin: 0 2px 10px; }
+
+.app-screen.app-screen.app-screen .settings-panel .chip-grid,
+.app-screen.app-screen.app-screen .settings-panel .env-grid,
+.app-screen.app-screen.app-screen .settings-panel .tile-grid { gap: var(--card-pad); }
+
+/* The selected outline follows the card's own corner, one pixel out. */
+.app-screen.app-screen.app-screen .settings-panel :is(.tile, .env-card, .chip).is-selected::after {
+  border-radius: calc(var(--card-r) + 1px);
+}

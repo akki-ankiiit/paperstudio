@@ -1,0 +1,264 @@
+/* The Box, redesigned: a stack of paper sheets on a glass tray.
+   Loaded last; the doubled class makes it win over the older box styles. */
+
+/* ---------- Header ---------- */
+
+.app-screen.app-screen .box-panel .box-head { padding: 14px 14px 10px; grid-template-columns: 40px 1fr 40px; }
+
+.box-title { text-align: center; min-width: 0; }
+
+.app-screen.app-screen .box-panel .box-title h2 {
+  margin: 0;
+  font: 400 26px/1.1 var(--sf);
+  letter-spacing: 0;
+}
+
+.box-title p {
+  margin: 3px 0 0;
+  font: 400 12.5px/1 var(--sf);
+  letter-spacing: .02em;
+  color: var(--box-muted);
+}
+
+/* ---------- New sheet: a dashed blank sheet to fill ---------- */
+
+.app-screen.app-screen .box-panel .box-actions { display: block; margin: 2px 0 14px; }
+
+.app-screen.app-screen .box-panel .new-sheet {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 14px;
+  width: 100%;
+  height: auto;
+  min-height: 68px;
+  padding: 12px 16px 12px 14px;
+  border: 1.5px dashed color-mix(in srgb, var(--box-ink) 38%, transparent);
+  border-radius: 20px;
+  background: color-mix(in srgb, var(--box-ink) 5%, transparent);
+  color: var(--box-ink);
+  box-shadow: none;
+  text-align: left;
+  transition: transform .2s cubic-bezier(.22, 1, .36, 1), background-color .2s, border-color .2s;
+}
+
+.app-screen.app-screen .box-panel .new-sheet:hover { background: color-mix(in srgb, var(--box-ink) 9%, transparent); border-color: color-mix(in srgb, var(--box-ink) 55%, transparent); }
+.app-screen.app-screen .box-panel .new-sheet:active { transform: scale(.985); }
+
+.new-sheet-plus {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--box-ink);
+  color: #f6f3ea;
+}
+
+.app-screen.night .new-sheet-plus { color: #1d1d1f; }
+
+.new-sheet-text { display: grid; gap: 3px; min-width: 0; }
+.new-sheet-text strong { font: 400 17px/1.1 var(--sf); color: var(--box-ink); }
+.new-sheet-text small { font: 400 12.5px/1.2 var(--sf); color: var(--box-muted); }
+
+/* ---------- Search, sort, dividers ---------- */
+
+.app-screen.app-screen .box-panel .box-tools { gap: 10px; margin-bottom: 14px; }
+
+.app-screen.app-screen .box-panel .box-sort button {
+  font-size: 15px;
+  padding: 8px 12px;
+}
+
+.app-screen.app-screen .box-panel .box-sort { min-height: 50px; }
+
+.app-screen.app-screen .box-panel .tab-row { gap: 8px; padding: 2px 2px 8px; margin: 0 -2px; }
+
+.app-screen.app-screen .box-panel .tab {
+  font-size: 14px;
+  min-height: 38px;
+  padding: 7px 16px;
+  gap: 7px;
+}
+
+.app-screen.app-screen .box-panel .tab small { font-size: 12px; opacity: .7; }
+
+.app-screen.app-screen .box-panel .divider-tools { gap: 14px; padding: 4px 4px 0; }
+.app-screen.app-screen .box-panel .divider-tools button { font-size: 13px; }
+
+/* ---------- Month headings ---------- */
+
+.app-screen.app-screen .box-panel .month {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 20px 2px 12px;
+  font-size: 14px;
+  letter-spacing: .02em;
+}
+
+.app-screen.app-screen .box-panel .month::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--box-line);
+}
+
+/* ---------- Sheets: a two-up grid of paper ---------- */
+
+.app-screen.app-screen .box-panel .slips {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 12px;
+}
+
+.app-screen.app-screen .box-panel .slips.trash { grid-template-columns: 1fr; }
+
+.app-screen.app-screen .box-panel .slip {
+  display: flex;
+  flex-direction: column;
+  min-height: 176px;
+  border-radius: 8px 8px 18px 8px;
+  background:
+    linear-gradient(135deg, transparent calc(100% - 22px), #00000014 calc(100% - 22px), #00000008 100%),
+    color-mix(in srgb, var(--slip-paper) 90%, transparent);
+  box-shadow:
+    inset 0 1px 0 #ffffffb3,
+    0 0 0 .5px #5a604f2e,
+    0 1px 1px #2c32251a,
+    0 10px 18px -12px #2c322580;
+  transition: transform .28s cubic-bezier(.3, 1.3, .5, 1), box-shadow .25s ease;
+}
+
+/* a second sheet peeking out from behind */
+.app-screen.app-screen .box-panel .slip::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 4px -3px -5px 5px;
+  border-radius: 8px 8px 18px 8px;
+  background: color-mix(in srgb, var(--slip-paper) 70%, #8a8576);
+  box-shadow: 0 0 0 .5px #5a604f26;
+  transform: rotate(1.4deg);
+}
+
+.app-screen.app-screen .box-panel .slip:nth-child(even)::after { transform: rotate(-1.2deg); inset: 4px 5px -5px -3px; }
+
+.app-screen.app-screen .box-panel .slip:hover { transform: translateY(-2px); }
+.app-screen.app-screen .box-panel .slip:active { transform: scale(.975); }
+
+/* the current sheet is shown by a stamp, not a bar */
+.app-screen.app-screen .box-panel .slip.current::before { content: none; display: none; }
+
+.app-screen.app-screen .box-panel .slip.current .slip-date::before {
+  content: '';
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  vertical-align: 1px;
+}
+
+.app-screen.app-screen .box-panel .slip-face {
+  flex: 1;
+  gap: 6px;
+  min-height: 0;
+  padding: 14px 14px 12px;
+  background-image: repeating-linear-gradient(transparent 0 20px, #3a331f10 20px 21px);
+  background-position: 0 58px;
+  background-repeat: no-repeat;
+  background-size: 100% calc(100% - 82px);
+  border-radius: inherit;
+}
+
+.app-screen.app-screen .box-panel .slip:has(.slip-bookmark) .slip-face { padding-right: 14px; }
+.app-screen.app-screen .box-panel .slip-face.static { padding: 14px; }
+
+.app-screen.app-screen .box-panel .slip-title {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  padding-right: 26px;
+  font: 400 16px/1.25 var(--sf);
+  white-space: normal;
+  color: var(--slip-ink);
+}
+
+.app-screen.app-screen .box-panel .slip-body {
+  -webkit-line-clamp: 4;
+  max-width: none;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  font: 400 12.5px/21px var(--slip-face);
+  color: var(--slip-ink);
+  opacity: .8;
+}
+
+.app-screen.app-screen .box-panel .slip-body.blank { opacity: .5; font-style: normal; }
+
+.app-screen.app-screen .box-panel .slip-date {
+  margin-top: auto;
+  padding-top: 4px;
+  font: 400 12px/1.2 var(--sf);
+  color: color-mix(in srgb, var(--slip-ink) 70%, transparent);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.app-screen.app-screen .box-panel .slip-bookmark { top: -8px; right: 44px; }
+
+.app-screen.app-screen .box-panel .slip-menu-button { top: 8px; right: 8px; width: 32px; height: 32px; }
+
+/* menus open towards the middle so they stay inside the panel */
+.app-screen.app-screen .box-panel .slip-menu { top: 44px; min-width: 190px; }
+.app-screen.app-screen .box-panel .slip:nth-child(odd) .slip-menu { left: 8px; right: auto; }
+.app-screen.app-screen .box-panel .slip:nth-child(even) .slip-menu { right: 8px; left: auto; }
+.app-screen.app-screen .box-panel .slips.trash .slip .slip-menu { right: 8px; left: auto; }
+
+/* ---------- Recently deleted ---------- */
+
+.app-screen.app-screen .box-panel .slip.deleted { min-height: 0; border-radius: 8px 8px 18px 8px; }
+.app-screen.app-screen .box-panel .slip.deleted::after { display: none; }
+.app-screen.app-screen .box-panel .slip.deleted .slip-face { background-image: none; }
+.app-screen.app-screen .box-panel .slip-trash-actions { padding: 0 14px 12px; }
+
+/* ---------- Keep a copy ---------- */
+
+.app-screen.app-screen .box-panel .box-data {
+  margin-top: 24px;
+  padding: 16px;
+  border-radius: 20px;
+  border: 1.5px dashed var(--box-line);
+  background: transparent;
+  box-shadow: none;
+}
+
+.app-screen.app-screen .box-panel .box-data h3 { font-size: 17px; }
+
+/* ---------- Empty ---------- */
+
+.app-screen.app-screen .box-panel .box-empty {
+  padding: 36px 20px;
+  text-align: center;
+  border: 1.5px dashed var(--box-line);
+  border-radius: 20px;
+  font-size: 15px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-screen .box-panel .slip { transition: none; }
+  .app-screen .box-panel .slip:hover,
+  .app-screen .box-panel .slip:active { transform: none; }
+}
+
+/* A bookmark hangs from the top edge, so the title makes room for it */
+.app-screen.app-screen .box-panel .slip:has(.slip-bookmark) .slip-title { padding-right: 66px; }
+.app-screen.app-screen .box-panel .slip-bookmark { right: 42px; }
+

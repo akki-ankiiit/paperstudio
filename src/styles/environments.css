@@ -1,0 +1,585 @@
+/* Themes: CSS variables only. The wallpaper, header and orbs read these. */
+
+.app-screen,
+.theme-studio {
+  --wall-a: #1d1f1b;
+  --wall-b: #0d0e0c;
+  --orb-a: #7d8f68;
+  --orb-b: #b9824f;
+  --orb-c: #4a6a8c;
+}
+
+.app-screen { --header-bg: transparent; }
+
+.theme-garden {
+  --wall-a: #1e2a1c;
+  --wall-b: #0e140d;
+  --orb-a: #6f8a5a;
+  --orb-b: #8c7a52;
+  --orb-c: #5a6f7a;
+}
+
+.theme-parchment {
+  --wall-a: #4b3827;
+  --wall-b: #2a1f15;
+  --orb-a: #a67c52;
+  --orb-b: #7d5a3a;
+  --orb-c: #8c6a44;
+}
+
+.app-screen.theme-parchment { --header-bg: #4a3626; }
+
+.theme-midnight {
+  --wall-a: #161a24;
+  --wall-b: #0a0c11;
+  --orb-a: #3b5a85;
+  --orb-b: #44527a;
+  --orb-c: #2f4a63;
+}
+
+.app-screen.theme-midnight { --header-bg: #12151c; }
+
+.theme-rain { --wall-a: #3a4654; --wall-b: #1c232c; }
+.theme-autumn { --wall-a: #6b3a20; --wall-b: #2e1a10; }
+.theme-snow { --wall-a: #9fb1c4; --wall-b: #56677a; }
+.theme-seaside { --wall-a: #6fb0b4; --wall-b: #2c5f6b; }
+.theme-meadow { --wall-a: #3d4a2a; --wall-b: #161c10; }
+.theme-sakura { --wall-a: #c99aa4; --wall-b: #6e4a55; }
+.theme-bamboo { --wall-a: #5b7a45; --wall-b: #23331a; }
+.theme-jungle { --wall-a: #1f4a2c; --wall-b: #0b1a10; }
+.theme-wisteria { --wall-a: #7d6a9c; --wall-b: #3a2f4f; }
+.theme-ferns { --wall-a: #34503a; --wall-b: #121c14; }
+
+.app-screen .app-header {
+  background-color: transparent;
+}
+
+.app-screen .writing-wrap { position: relative; }
+
+/* Secret Garden: sits above the paper (z 3) and beneath the lamp mask (z 4) */
+
+.garden {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  overflow: hidden;
+  pointer-events: none;
+  container-type: size;
+  transition: filter .4s ease;
+}
+
+.app-screen.night .garden { filter: brightness(.75); }
+
+.garden-slot { position: absolute; pointer-events: none; }
+.slot-vine-l, .slot-fern-l { left: 0; top: 0; }
+.slot-vine-r, .slot-fern-r { right: 0; top: 0; }
+
+.garden-part {
+  display: block;
+  --dir: 1;
+  transform-origin: 4px 0;
+  animation: garden-sway 7s ease-in-out infinite;
+}
+
+.slot-vine-l .garden-part { animation-duration: 6.5s; }
+.slot-fern-l .garden-part { animation-duration: 7.5s; animation-delay: -2s; }
+.slot-vine-r .garden-part { animation-duration: 5.5s; animation-delay: -1s; }
+.slot-fern-r .garden-part { animation-duration: 8s; animation-delay: -4s; }
+
+.slot-vine-r .garden-part,
+.slot-fern-r .garden-part { --dir: -1; transform-origin: calc(100% - 4px) 0; }
+
+@keyframes garden-sway {
+  0%, 100% { transform: rotate(calc(var(--dir) * -1.2deg)); }
+  50% { transform: rotate(calc(var(--dir) * 2.6deg)); }
+}
+
+.garden-moss {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  display: block;
+  width: 100%;
+  height: 60px;
+}
+
+.butterfly {
+  position: absolute;
+  top: 0;
+  overflow: visible;
+  animation: garden-flutter-a 12s ease-in-out infinite;
+}
+
+.bf-a { right: 5px; transform: translate(0, 24cqh) rotate(8deg); }
+.bf-b {
+  left: 5px;
+  transform: translate(0, 70cqh) rotate(-8deg);
+  animation-name: garden-flutter-b;
+  animation-delay: -5s;
+}
+
+.wing { transform-box: fill-box; }
+.wing-l { transform-origin: 100% 50%; }
+.wing-r { transform-origin: 0 50%; }
+.wing { animation: garden-flap 12s linear infinite; }
+.bf-b .wing { animation-delay: -5s; }
+
+@keyframes garden-flutter-a {
+  0%, 34% { transform: translate(0, 24cqh) rotate(8deg); }
+  36% { transform: translate(-3px, 29cqh) rotate(-14deg); }
+  38% { transform: translate(-1px, 35cqh) rotate(16deg); }
+  40% { transform: translate(-4px, 42cqh) rotate(-12deg); }
+  43% { transform: translate(-1px, 50cqh) rotate(12deg); }
+  46%, 84% { transform: translate(0, 56cqh) rotate(-6deg); }
+  87% { transform: translate(-3px, 50cqh) rotate(14deg); }
+  90% { transform: translate(-1px, 41cqh) rotate(-14deg); }
+  93% { transform: translate(-4px, 32cqh) rotate(12deg); }
+  97%, 100% { transform: translate(0, 24cqh) rotate(8deg); }
+}
+
+@keyframes garden-flutter-b {
+  0%, 34% { transform: translate(0, 70cqh) rotate(-8deg); }
+  36% { transform: translate(3px, 65cqh) rotate(14deg); }
+  38% { transform: translate(1px, 60cqh) rotate(-16deg); }
+  40% { transform: translate(4px, 55cqh) rotate(12deg); }
+  43% { transform: translate(1px, 48cqh) rotate(-12deg); }
+  46%, 84% { transform: translate(0, 42cqh) rotate(6deg); }
+  87% { transform: translate(3px, 47cqh) rotate(-14deg); }
+  90% { transform: translate(1px, 55cqh) rotate(14deg); }
+  93% { transform: translate(4px, 63cqh) rotate(-12deg); }
+  97%, 100% { transform: translate(0, 70cqh) rotate(-8deg); }
+}
+
+@keyframes garden-flap {
+  0% { transform: scaleX(1); }
+  7% { transform: scaleX(0.72); }
+  14% { transform: scaleX(1); }
+  22% { transform: scaleX(0.85); }
+  29% { transform: scaleX(0.7); }
+  34% { transform: scaleX(1); }
+  35% { transform: scaleX(0.22); }
+  36% { transform: scaleX(1); }
+  37% { transform: scaleX(0.22); }
+  38% { transform: scaleX(1); }
+  39% { transform: scaleX(0.22); }
+  40% { transform: scaleX(1); }
+  41% { transform: scaleX(0.22); }
+  42% { transform: scaleX(1); }
+  43% { transform: scaleX(0.22); }
+  44% { transform: scaleX(1); }
+  45% { transform: scaleX(0.22); }
+  46% { transform: scaleX(1); }
+  47% { transform: scaleX(1); }
+  60% { transform: scaleX(0.78); }
+  72% { transform: scaleX(1); }
+  83% { transform: scaleX(0.8); }
+  84% { transform: scaleX(1); }
+  85% { transform: scaleX(0.22); }
+  86% { transform: scaleX(1); }
+  87% { transform: scaleX(0.22); }
+  88% { transform: scaleX(1); }
+  89% { transform: scaleX(0.22); }
+  90% { transform: scaleX(1); }
+  91% { transform: scaleX(0.22); }
+  92% { transform: scaleX(1); }
+  93% { transform: scaleX(0.22); }
+  94% { transform: scaleX(1); }
+  95% { transform: scaleX(0.22); }
+  96% { transform: scaleX(1); }
+  97% { transform: scaleX(0.22); }
+  98% { transform: scaleX(1); }
+  100% { transform: scaleX(1); }
+}
+
+/* Nature scenes: the same layer as the garden, hugging the edges of the sheet */
+
+.env-decor {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  overflow: hidden;
+  pointer-events: none;
+  container-type: size;
+}
+
+.env-decor::before,
+.env-decor::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.env-slot { position: absolute; pointer-events: none; }
+.slot-tr { top: 0; right: 0; }
+.slot-ml { top: 44%; left: 0; }
+
+.env-sway {
+  display: block;
+  overflow: visible;
+  --dir: 1;
+  transform-origin: 0 0;
+  animation: garden-sway var(--sd, 7s) ease-in-out var(--sdel, 0s) infinite;
+}
+
+.env-sway.right { --dir: -1; transform-origin: 100% 0; }
+.env-sway.up { transform-origin: 0 100%; animation-name: env-sway-up; }
+.env-sway.up.right { transform-origin: 100% 100%; }
+
+@keyframes env-sway-up {
+  0%, 100% { transform: rotate(calc(var(--dir) * 1.4deg)); }
+  50% { transform: rotate(calc(var(--dir) * -1.8deg)); }
+}
+
+/* Each scene tints the edges of the sheet so the mood reads at a glance. */
+.env-decor::before { box-shadow: inset 0 0 64px var(--wash, transparent); }
+.rain { --wash: #2a3d5280; }
+.autumn { --wash: #b0581a66; }
+.snow { --wash: #9fb8d4b3; }
+.seaside { --wash: #2f8a9666; }
+.meadow { --wash: #6f8a3a66; }
+.sakura { --wash: #e597aa73; }
+.bamboo { --wash: #5b8a3a66; }
+.jungle { --wash: #1f5a3499; }
+.wisteria { --wash: #8a6fc073; }
+.ferns { --wash: #2f5a2a80; }
+.env-ground {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  display: block;
+  width: 100%;
+}
+
+/* Drifting particles: the outer span falls, the inner one sways */
+
+.fall {
+  position: absolute;
+  top: 0;
+  left: var(--x);
+  animation: env-fall var(--t) linear var(--d) infinite;
+}
+
+.fall-sway {
+  display: block;
+  animation: env-sway var(--st) ease-in-out var(--d) infinite alternate;
+}
+
+@keyframes env-fall {
+  from { transform: translate3d(0, -40px, 0); }
+  to { transform: translate3d(0, calc(100cqh + 20px), 0); }
+}
+
+@keyframes env-sway {
+  from { transform: translateX(calc(var(--sway) * -1)) rotate(calc(var(--spin) * -.5)); }
+  to { transform: translateX(var(--sway)) rotate(calc(var(--spin) * .5)); }
+}
+
+.leaf-fall svg {
+  display: block;
+  width: calc(15px * var(--s));
+  height: calc(15px * var(--s));
+}
+
+/* Rainy Window */
+
+.rain::before { background: linear-gradient(180deg, #2a3d5233, transparent 18%, transparent 70%, #4d668040); }
+
+.puddle {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 120px;
+  background: linear-gradient(transparent, #5f7a9459 60%, #4d668073);
+}
+
+.rain-sheet {
+  position: absolute;
+  inset: 0;
+  -webkit-mask-image: linear-gradient(90deg, #000 0 16%, #0008 30% 70%, #000 84%);
+  mask-image: linear-gradient(90deg, #000 0 16%, #0008 30% 70%, #000 84%);
+}
+
+.streak-fall { animation-name: env-rain; }
+.streak-fall .fall-sway { animation: none; }
+
+.streak {
+  display: block;
+  width: 1.5px;
+  height: calc(16px + 22px * var(--s));
+  border-radius: 1px;
+  background: linear-gradient(transparent, #3f5a75);
+  opacity: calc(.5 + .5 * var(--s));
+  transform: rotate(6deg);
+}
+
+@keyframes env-rain {
+  from { transform: translate3d(0, -40px, 0); }
+  to { transform: translate3d(-10cqh, calc(100cqh + 20px), 0); }
+}
+
+.bead {
+  position: absolute;
+  border-radius: 50% 50% 50% 50% / 45% 45% 55% 55%;
+  background: radial-gradient(circle at 35% 30%, #ffffffe6 0 14%, #dfe8f066 32%, #8fa3b533 70%, #4c607566 100%);
+  box-shadow: 0 1px 2px #1f2c3a59, inset 0 -1px 1px #4c607580;
+}
+
+.bead.drip { animation: bead-drip var(--t) ease-in var(--d) infinite; }
+
+@keyframes bead-drip {
+  0%, 55% { transform: translateY(0); opacity: 1; }
+  88% { transform: translateY(14cqh); opacity: 1; }
+  100% { transform: translateY(16cqh); opacity: 0; }
+}
+
+.ripple {
+  position: absolute;
+  width: 40px;
+  height: 10px;
+  margin-left: -20px;
+  border: 1.5px solid #3f5a75;
+  border-radius: 50%;
+  opacity: 0;
+  animation: ripple var(--t) ease-out var(--d) infinite;
+}
+
+@keyframes ripple {
+  from { transform: scale(.1); opacity: .8; }
+  to { transform: scale(1); opacity: 0; }
+}
+
+/* First Snow */
+
+.snow::before {
+  background:
+    radial-gradient(circle at 0 0, #ffffffe6, transparent 120px),
+    radial-gradient(circle at 100% 0, #ffffffe6, transparent 120px),
+    radial-gradient(circle at 0 100%, #ffffffcc, transparent 140px),
+    radial-gradient(circle at 100% 100%, #ffffffcc, transparent 140px);
+  box-shadow: inset 0 0 64px var(--wash);
+}
+
+.flake {
+  display: block;
+  width: calc(5px * var(--s));
+  height: calc(5px * var(--s));
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 1px 1px #5a7590a6, 0 1px 3px #3c587466;
+}
+
+.crystal {
+  display: block;
+  width: calc(13px * var(--s));
+  height: calc(13px * var(--s));
+  fill: none;
+  stroke: #fff;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 1px #3c5874) drop-shadow(0 1px 1px #3c587466);
+}
+
+/* Seaside */
+
+.seaside::after { top: auto; height: 160px; background: linear-gradient(transparent, #e7d2a666 50%, #d9bf8a80); }
+.seaside .gull { scale: 1.5; }
+.seaside .gull-b { scale: 1.1; }
+
+.sea {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  overflow: hidden;
+}
+
+.wave {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 200%;
+  height: 100%;
+  animation: wave-roll 13s linear infinite, wave-bob 4.5s ease-in-out infinite alternate;
+}
+
+.wave-back { opacity: .75; animation-duration: 26s, 6s; animation-direction: reverse, alternate; }
+.wave-mid { opacity: .85; animation-duration: 19s, 5.2s; animation-delay: 0s, -2s; }
+
+@keyframes wave-roll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes wave-bob {
+  from { translate: 0 2px; }
+  to { translate: 0 -3px; }
+}
+
+.shell { position: absolute; bottom: 104px; }
+.shell-l { left: 6px; transform: rotate(-14deg); }
+.star-r { right: 7px; bottom: 112px; transform: rotate(12deg); }
+
+.gull {
+  position: absolute;
+  left: 0;
+  top: 0;
+  --y: 30cqh;
+  animation: gull-glide 34s linear infinite;
+}
+
+.gull-b { --y: 36cqh; animation-duration: 41s; animation-delay: -6s; }
+
+@keyframes gull-glide {
+  0% { transform: translate(-30px, var(--y)); }
+  20% { transform: translate(50cqw, calc(var(--y) - 14px)); }
+  40%, 100% { transform: translate(calc(100cqw + 30px), var(--y)); }
+}
+
+.gull-wings {
+  transform-box: fill-box;
+  transform-origin: 50% 70%;
+  animation: gull-flap 1.1s ease-in-out infinite alternate;
+}
+
+@keyframes gull-flap {
+  from { transform: scaleY(1); }
+  to { transform: scaleY(.45); }
+}
+
+/* Firefly Meadow */
+
+.grass-clump {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: grass-sway 6s ease-in-out infinite alternate;
+}
+
+.gc-1 { animation-duration: 7.5s; animation-delay: -3s; }
+.gc-2 { animation-duration: 5.2s; animation-delay: -1.5s; }
+
+@keyframes grass-sway {
+  from { transform: skewX(-2.5deg); }
+  to { transform: skewX(3deg); }
+}
+
+.firefly {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #d8cc2c;
+  box-shadow: 0 0 6px 3px #e6da40b3, 0 0 14px 6px #efe46a59;
+  animation:
+    firefly-wander var(--t) ease-in-out var(--d) infinite alternate,
+    firefly-glow var(--g) ease-in-out var(--d) infinite;
+}
+
+@keyframes firefly-wander {
+  0% { transform: translate(0, 0); }
+  33% { transform: translate(var(--dx), calc(var(--dy) * -.5)); }
+  66% { transform: translate(calc(var(--dx) * -.4), var(--dy)); }
+  100% { transform: translate(calc(var(--dx) * .6), calc(var(--dy) * .3)); }
+}
+
+@keyframes firefly-glow {
+  0%, 100% { opacity: .15; }
+  45%, 60% { opacity: 1; }
+}
+
+/* At night the meadow rises above the lamp's darkness so the fireflies glow; the grass is dimmed by hand. */
+.app-screen.night .meadow { z-index: 4; }
+.app-screen.night .meadow .grass,
+.app-screen.night .meadow .ground-plants { filter: brightness(.32) saturate(.7); }
+.app-screen.night .firefly {
+  background: #f6f1a0;
+  box-shadow: 0 0 8px 3px #f0ea8acc, 0 0 18px 6px #e8e27a55;
+}
+
+/* Cherry Blossom */
+
+.leaf-fall svg,
+.petal-fall svg { filter: drop-shadow(0 1px 1px #0000002e); }
+
+.petal-fall svg {
+  display: block;
+  width: calc(9px * var(--s));
+  height: calc(9px * var(--s));
+}
+
+.fallen-petals svg {
+  position: absolute;
+  width: 13px;
+  height: 13px;
+}
+
+/* Tropical Jungle, Wisteria Arbor, Fern Grotto */
+
+.jungle .butterfly { scale: 1.7; }
+
+.ferns .sunbeam {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 22%, #fff3c42e 34%, transparent 46%, #fff3c41f 58%, transparent 66%);
+  animation: sunbeam 9s ease-in-out infinite alternate;
+}
+
+@keyframes sunbeam {
+  from { opacity: .5; }
+  to { opacity: 1; }
+}
+
+.fern-moss .garden-moss { height: 100px; }
+
+.bead.dew {
+  background: radial-gradient(circle at 35% 30%, #ffffffee 0 16%, #e6f2d466 34%, #8fb07a40 70%, #3f6b3a73 100%);
+}
+
+/* Bamboo Grove */
+
+.grove {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 44px;
+  height: 100%;
+  transform-origin: 50% 100%;
+  animation: bamboo-sway 9s ease-in-out infinite alternate;
+}
+
+.grove-l { left: -10px; }
+.grove-r { right: -10px; animation-duration: 11s; animation-delay: -4s; }
+
+@keyframes bamboo-sway {
+  from { transform: rotate(-.5deg); }
+  to { transform: rotate(.7deg); }
+}
+
+.bamboo-leaf svg { width: calc(20px * var(--s)); height: calc(5px * var(--s)); }
+
+.bamboo::after {
+  top: auto;
+  height: 90px;
+  background: linear-gradient(transparent, #e6eed866);
+}
+
+/* Ambient motion off, reduced motion, or the page is hidden. Particles freeze where they are. */
+
+.app-screen.motion-off .env-decor *,
+.app-screen.is-paused .env-decor * { animation-play-state: paused; }
+
+/* Ambient motion off, reduced motion, or the page is hidden */
+
+.app-screen.motion-off .garden-part,
+.app-screen.motion-off .butterfly,
+.app-screen.motion-off .wing { animation: none; }
+
+.app-screen.is-paused .garden-part,
+.app-screen.is-paused .butterfly,
+.app-screen.is-paused .wing { animation-play-state: paused; }
+
+@media (prefers-reduced-motion: reduce) {
+  .orb, .garden-part, .butterfly, .wing { animation: none !important; }
+  .env-decor * { animation-play-state: paused !important; }
+}

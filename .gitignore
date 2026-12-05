@@ -1,0 +1,35 @@
+# Dependencies and builds
+node_modules
+dist
+dist-ssr
+*.local
+*.tsbuildinfo
+
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Python tooling (asset scripts, tests)
+.venv/
+__pycache__/
+*.pyc
+scripts/build/
+
+# Test output
+tests/results.json
+test-results/
+
+# Editors and OS
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?

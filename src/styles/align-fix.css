@@ -1,0 +1,143 @@
+/* Centred labels. Special Elite sits about a tenth of an em above the middle of its line box,
+   so every pill, segment and button gets a little extra top padding and no bottom padding,
+   and the label is centred in the box. Loaded last, for all sheets. */
+
+.app-screen.app-screen.app-screen :is(.settings-panel, .keepsake, .box-panel) :is(
+  .settings-tab, .ctl-segment, .segmented button,
+  .pane-done, .preview-button,
+  .options button, .go,
+  .box-sort button, .tab, .box-data-actions button, .slip-trash-actions button, .confirm-actions button
+) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  padding-top: .2em;
+  padding-bottom: 0;
+  text-align: center;
+}
+
+/* Segments fill their trough, so the label sits in the middle of the segment. */
+.app-screen.app-screen.app-screen :is(.settings-panel, .keepsake, .box-panel) :is(.settings-tab, .ctl-segment, .options button, .box-sort button) {
+  display: flex;
+  min-height: 42px;
+}
+
+.app-screen.app-screen.app-screen .box-panel .tab { min-height: 38px; }
+.app-screen.app-screen.app-screen .box-panel :is(.box-data-actions button, .confirm-actions button) { min-height: 38px; }
+.app-screen.app-screen.app-screen .box-panel .slip-trash-actions button { min-height: 34px; }
+.app-screen.app-screen.app-screen .settings-panel :is(.pane-done, .preview-button) { min-height: 36px; }
+.app-screen.app-screen.app-screen .keepsake .go { min-height: 50px; }
+.app-screen.app-screen.app-screen .box-panel .confirm-actions button { min-height: 44px; }
+
+/* New sheet: icon and two lines, nudged as a block. */
+.app-screen.app-screen.app-screen .box-panel .new-sheet { padding-top: calc(12px + .1em); padding-bottom: calc(12px - .1em); }
+
+/* Menu rows and tab-like chips keep their padding, shifted the same amount. */
+.app-screen.app-screen.app-screen .box-panel .slip-menu button { padding-top: 9.4px; padding-bottom: 6.6px; }
+.app-screen.app-screen.app-screen .box-panel .tab-input,
+.app-screen.app-screen.app-screen .box-panel .box-search input { padding-top: .2em; padding-bottom: 0; }
+
+/* Fine trim, measured per control (pixels of ink above vs below the label). */
+.app-screen.app-screen.app-screen .settings-panel :is(.settings-tab, .ctl-segment, .segmented button) { padding-top: calc(.2em + 2px); }
+
+/* Include carriage card: room above, below and inside the two-line label. */
+.app-screen.app-screen.app-screen .keepsake .toggle {
+  margin-top: 22px;
+  margin-bottom: 22px;
+  padding: 14px 18px;
+  min-height: 68px;
+}
+
+/* Top settings tabs: more air around each label, and the glass pill follows the padding. */
+.app-screen.app-screen.app-screen .settings-panel .settings-tabs { gap: 4px; padding: 5px; min-height: 56px; }
+.app-screen.app-screen.app-screen .settings-panel .settings-tab { min-height: 46px; padding: 0 16px; }
+.app-screen.app-screen.app-screen .settings-panel .settings-tabs .ctl-pill { top: 5px; bottom: 5px; }
+.app-screen.app-screen.app-screen .keepsake .options button { padding-top: calc(.2em + 1.3px); }
+.app-screen.app-screen.app-screen .settings-panel button:is(.pane-done, .preview-button) { padding-top: calc(.2em + 1px); }
+.app-screen.app-screen.app-screen .box-panel button:is(.box-data-actions button, .slip-trash-actions button, .confirm-actions button) { padding-top: calc(.2em + 1.3px); }
+.app-screen.app-screen.app-screen .box-panel button.tab { padding-top: calc(.2em + .5px); }
+
+/* Segment switchers are fully curved: trough, segments and the sliding pill. */
+.app-screen.app-screen.app-screen :is(.settings-panel, .keepsake, .box-panel) :is(
+  .settings-tabs, .ctl-segmented, .segmented, .options, .box-sort,
+  .settings-tab, .ctl-segment, .segmented button, .options button, .box-sort button,
+  .ctl-pill, .segment-pill
+) {
+  border-radius: 999px;
+}
+
+/* Segmented-control layout rule: the trough is filled edge to edge, spare width is shared inside the
+   segments (never as gaps between them), and each label is centred in its segment with equal padding. */
+.app-screen.app-screen.app-screen :is(.settings-panel, .keepsake) :is(.settings-tabs, .ctl-segmented, .segmented, .options) {
+  display: flex;
+  justify-content: stretch;
+  gap: 2px;
+  padding: 3px;
+}
+
+.app-screen.app-screen.app-screen :is(.settings-panel, .keepsake) :is(.settings-tab, .ctl-segment, .segmented button, .options button) {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding-left: 12px;
+  padding-right: 12px;
+  text-align: center;
+}
+
+/* Five tabs on a narrow phone: tighter side padding so every label fits whole. */
+.app-screen.app-screen.app-screen .settings-panel .settings-tab { padding-left: 8px; padding-right: 8px; }
+
+/* Compact switcher inside a row (Bell: Soft / Normal): equal halves, a little air at the ends. */
+.app-screen.app-screen.app-screen .settings-panel .sound-row .sound-segmented { width: 168px; }
+.app-screen.app-screen.app-screen .settings-panel .sound-row .sound-segmented button { flex: 1 1 0; padding-left: 8px; padding-right: 8px; }
+
+/* Sound profile (Original / Soft / Classic): three equal segments. */
+.app-screen.app-screen.app-screen .settings-panel .sound-settings > .sound-segmented button { flex: 1 1 0; }
+
+/* Rows that hold only a switcher get even breathing room above and below. */
+.app-screen.app-screen.app-screen .settings-panel .sound-settings > .sound-segmented { margin: 4px 0 8px; }
+
+/* Cards that hold rows or switchers: the same space above the heading and below the last control.
+   Rows already carry about 13px of air inside their 46px height, so a card ending in a row needs less
+   padding than one ending in a switcher, which sits flush with its own edges. */
+.app-screen.app-screen.app-screen .settings-panel .ctl-field:has(> .ctl-row),
+.app-screen.app-screen.app-screen .settings-panel .sound-group {
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+
+.app-screen.app-screen.app-screen .settings-panel .ctl-field:has(> .ctl-row) > .ctl-field-label { margin: 0 0 4px; }
+.app-screen.app-screen.app-screen .settings-panel .ctl-field:has(> .ctl-row:last-child),
+.app-screen.app-screen.app-screen .settings-panel .sound-group { padding-bottom: 4px; }
+.app-screen.app-screen.app-screen .settings-panel .sound-group { padding-top: 4px; }
+
+.app-screen.app-screen.app-screen .settings-panel .ctl-field:has(> .ctl-row) > .ctl-segmented { margin: 8px 0; }
+.app-screen.app-screen.app-screen .settings-panel .ctl-field:has(> .ctl-row) > .ctl-segmented:last-child { margin-bottom: 0; }
+.app-screen.app-screen.app-screen .settings-panel .ctl-field:has(> .ctl-row) > .ctl-segmented:first-of-type:not(:last-child) { margin-top: 8px; }
+
+/* Card padding, final: every card gets 16px above its heading and 16px below its last control.
+   A row already has 6px of its own air under its text, so cards that end in a row use 12px to look equal. */
+.app-screen.app-screen.app-screen .settings-panel .ctl-field:has(> .ctl-row),
+.app-screen.app-screen.app-screen .settings-panel .sound-group {
+  padding-top: 16px;
+  padding-bottom: 16px;
+}
+
+.app-screen.app-screen.app-screen .settings-panel .ctl-field:has(> .ctl-row:last-child),
+.app-screen.app-screen.app-screen .settings-panel .sound-group { padding-bottom: 12px; }
+.app-screen.app-screen.app-screen .settings-panel .sound-group { padding-top: 12px; }
+
+.app-screen.app-screen.app-screen .settings-panel .ctl-field:has(> .ctl-row) > .ctl-field-label { margin: 0 0 8px; }
+.app-screen.app-screen.app-screen .settings-panel .ctl-field:has(> .ctl-row) > .ctl-segmented { margin: 10px 0; }
+.app-screen.app-screen.app-screen .settings-panel .ctl-field:has(> .ctl-row) > .ctl-segmented:last-child { margin-bottom: 0; }
+
+/* Swatch, chip and toggle groups inside a card keep the same rhythm. */
+.app-screen.app-screen.app-screen .settings-panel .ctl-field:has(> .ctl-row) > :is(.ctl-swatches, .chip-grid) { margin: 12px 0; }
+
+/* Roomier: 20px above the heading and below the last control (16px when the last control is a row, which has its own air). */
+.app-screen.app-screen.app-screen .settings-panel .ctl-field:has(> .ctl-row),
+.app-screen.app-screen.app-screen .settings-panel .sound-group { padding-top: 20px; padding-bottom: 20px; }
+.app-screen.app-screen.app-screen .settings-panel .ctl-field:has(> .ctl-row:last-child),
+.app-screen.app-screen.app-screen .settings-panel .sound-group { padding-bottom: 16px; }
+.app-screen.app-screen.app-screen .settings-panel .sound-group { padding-top: 16px; }
+.app-screen.app-screen.app-screen .settings-panel .ctl-field:has(> .ctl-row) > .ctl-field-label { margin-bottom: 10px; }

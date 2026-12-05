@@ -1,0 +1,148 @@
+/* Lighter type for the sheets: no faux-bold outline, one regular weight, softer greys.
+   Loaded after every other sheet stylesheet. The doubled class raises specificity so it wins regardless of order. */
+
+.app-screen.app-screen :is(.settings-panel, .keepsake, .box-panel),
+.app-screen.app-screen :is(.settings-panel, .keepsake, .box-panel) * {
+  -webkit-text-stroke: 0;
+  font-weight: 400;
+}
+
+/* ---------- Day ---------- */
+
+.app-screen.app-screen:not(.night) :is(.settings-panel, .keepsake, .box-panel) {
+  --soft-body: #3f423a;
+  --soft-dim: #5f6257;
+  --soft-title: #34372f;
+  --soft-on: #14150f;
+}
+
+.app-screen.app-screen:not(.night) :is(.settings-panel.glass, .keepsake.glass, .box-panel) {
+  color: var(--soft-body);
+  --box-ink: var(--soft-body);
+  --box-muted: var(--soft-dim);
+}
+
+.app-screen.app-screen:not(.night) .settings-panel :is(.pane, .pane.studio),
+.app-screen.app-screen:not(.night) .keepsake.glass {
+  --ctl-fg: var(--soft-body);
+  --ctl-dim: var(--soft-dim);
+  --ctl-sel-fg: var(--soft-on);
+}
+
+.app-screen.app-screen:not(.night) :is(.settings-panel .pane-head h2, .keepsake h2, .box-panel .box-head h2) { color: var(--soft-title); }
+
+.app-screen.app-screen:not(.night) .settings-panel :is(.ctl-row, .sound-row, .tile-label, .chip-name, .pane-done, .preview-button),
+.app-screen.app-screen:not(.night) .keepsake :is(.toggle, .close),
+.app-screen.app-screen:not(.night) .box-panel :is(.box-icon, .slip-menu-button, .box-data h3, .confirm h3, .slip-trash-actions button, .box-data-actions button, .confirm-actions button) { color: var(--soft-body); }
+
+.app-screen.app-screen:not(.night) .settings-panel :is(.ctl-value, .ctl-label small, .ctl-note, .sound-hint, .ctl-field-label),
+.app-screen.app-screen:not(.night) .keepsake :is(.lede, legend, .note, .toggle small, .options small),
+.app-screen.app-screen:not(.night) .box-panel :is(.month, .box-empty, .box-hint, .box-data-note, .slip-date, .confirm p) { color: var(--soft-dim); }
+
+.app-screen.app-screen:not(.night) .settings-panel :is(.settings-tab, .ctl-segment, .segmented button),
+.app-screen.app-screen:not(.night) .keepsake .options button,
+.app-screen.app-screen:not(.night) .box-panel :is(.box-sort button, .tab) { color: var(--soft-dim); }
+
+.app-screen.app-screen:not(.night) .settings-panel :is(.settings-tab[aria-selected='true'], .ctl-segment.is-selected, .segmented button.selected),
+.app-screen.app-screen:not(.night) .keepsake .options button[aria-checked='true'],
+.app-screen.app-screen:not(.night) .box-panel :is(.box-sort button[aria-pressed='true'], .tab[aria-selected='true']) { color: var(--soft-on); }
+
+.app-screen.app-screen:not(.night) .settings-panel :is(.tile, .env-card, .chip).is-selected :is(.tile-label, .chip-name) { color: var(--soft-on); }
+
+.app-screen.app-screen:not(.night) .box-panel :is(.box-search input, .tab-input, .slip-rename) { color: var(--soft-on); }
+.app-screen.app-screen:not(.night) .box-panel .box-search { color: var(--soft-dim); }
+.app-screen.app-screen:not(.night) .box-panel .box-search input::placeholder { color: var(--soft-dim); }
+.app-screen.app-screen:not(.night) .box-panel :is(.slip-menu .danger, .slip-trash-actions .danger) { color: #a3463d; }
+
+/* Selection borders go from near-black to a soft charcoal. */
+.app-screen.app-screen:not(.night) .settings-panel :is(.tile, .env-card, .chip).is-selected {
+  border-color: #3f423a;
+  box-shadow: 0 0 0 1px #3f423a;
+}
+
+.app-screen.app-screen:not(.night) .settings-panel .ctl-swatch.is-selected { border-color: #3f423a; }
+
+/* ---------- Night ---------- */
+
+.app-screen.app-screen.night :is(.settings-panel, .keepsake, .box-panel) {
+  --soft-body: #ffffffeb;
+  --soft-dim: #ffffffb8;
+}
+
+.app-screen.app-screen.night .settings-panel .pane,
+.app-screen.app-screen.night .keepsake.glass {
+  --ctl-fg: var(--soft-body);
+  --ctl-dim: var(--soft-dim);
+}
+
+.app-screen.app-screen.night :is(.box-panel) { --box-ink: var(--soft-body); --box-muted: var(--soft-dim); }
+
+.app-screen.app-screen.night .settings-panel :is(.tile-label, .chip-name, .pane-head h2),
+.app-screen.app-screen.night .keepsake h2 { color: var(--soft-body); }
+
+.app-screen.app-screen.night .settings-panel :is(.settings-tab, .ctl-segment, .segmented button),
+.app-screen.app-screen.night .keepsake .options button { color: var(--soft-dim); }
+
+.app-screen.app-screen.night .settings-panel :is(.settings-tab[aria-selected='true'], .ctl-segment.is-selected, .segmented button.selected),
+.app-screen.app-screen.night .keepsake .options button[aria-checked='true'],
+.app-screen.app-screen.night .box-panel :is(.box-sort button[aria-pressed='true'], .tab[aria-selected='true']) { color: #fff; }
+
+/* ---------- Selected cards: a brushed ink outline ---------- */
+/* Two strokes of uneven width. The main one wobbles and dries out in places; a
+   thinner second pass sits just outside it and skips gaps, like a loaded brush
+   lifting and returning. The filters live in <BrushFilters /> (SettingsSheet). */
+
+.app-screen.app-screen .settings-panel :is(.tile, .env-card, .chip).is-selected {
+  position: relative;
+  border-color: transparent;
+  box-shadow: none;
+  --brush: #2b2e27;
+}
+
+.app-screen.app-screen.night .settings-panel :is(.tile, .env-card, .chip).is-selected {
+  border-color: transparent;
+  box-shadow: none;
+  --brush: #f4f1e8;
+}
+
+.app-screen.app-screen .settings-panel :is(.tile, .env-card, .chip).is-selected::after,
+.app-screen.app-screen .settings-panel :is(.tile, .env-card, .chip).is-selected::before {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  border-style: solid;
+  border-color: var(--brush);
+}
+
+.app-screen.app-screen .settings-panel :is(.tile, .env-card, .chip).is-selected::after {
+  inset: -2px;
+  border-width: 2.6px 2px 3px 2.3px;
+  border-radius: 16px;
+  filter: url(#ink-brush);
+  opacity: .9;
+}
+
+.app-screen.app-screen .settings-panel :is(.tile, .env-card, .chip).is-selected::before {
+  inset: 1px;
+  border-width: 1.2px 1px 1.3px 1.1px;
+  border-radius: 13px;
+  filter: url(#ink-brush-light);
+  opacity: .55;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .app-screen.app-screen .settings-panel :is(.tile, .env-card, .chip).is-selected::after { animation: brush-on .32s cubic-bezier(.3, 1, .4, 1); }
+}
+
+@keyframes brush-on {
+  from { opacity: 0; transform: scale(.97); }
+  to { opacity: .92; transform: scale(1); }
+}
+
+/* The ink specimen is real writing, not interface text: its letters carry the same stroke as the
+   writing page, so the Ink > Weight slider thickens them live. */
+.app-screen.app-screen .settings-panel .specimen .ink-layer,
+.app-screen.app-screen .settings-panel .specimen .ink-layer * {
+  -webkit-text-stroke: calc((.4 + var(--ink-weight, 0)) * .75px) currentColor;
+  font-weight: 400;
+}

@@ -1,0 +1,22 @@
+# Known issues
+- The supplied carriage has no UVs, so finishes use triplanar object-space detail maps (no conventional UV textures).
+- The model has no lamp or charm anchors and no animation clips. The striker motion is procedural on the real lever meshes.
+- The coordinating agent cannot track API cost (see BUDGET.md).
+- Keepsake: RTL scripts are laid out left-to-right on the canvas (per-glyph drawing). Portrait PNG/PDF holds one sheet; overflow is reported, and A4 paginates. PNG at A4 with several pages downloads one file per page.
+- Keepsake uses `navigator.share` only on touch devices (pointer: coarse). Desktop always downloads.
+- Restoring a backup adds copies, so restoring a file you already have duplicates its notes (by design: never overwrite).
+- The Customize sheet in `Phone.jsx` is still the legacy panel (mapped onto `useSettings`); it has no focus trap or Escape handling.
+- Settings (Sonnet B): the Customize sheet is now `components/settings/SettingsSheet.jsx` (dialog, focus trap, Escape). Machine thumbnails come from the shared offscreen renderer in `three/preview.js`, which renders on the main thread; with software WebGL (SwiftShader, headless CI) each still takes seconds and can make the first interaction with the Machine tab sluggish. Tiles render lazily (IntersectionObserver), the live preview is queued first, and results are cached.
+- Garden: the botanical frame is inline SVG with CSS keyframes, with no carriage-linked parallax (skipped). Butterfly motion uses `cqh` container units (Safari 16+/Chrome 105+); older browsers see the butterflies parked at their first perch.
+- Garden decor sits inside the outer ~24px band; at the minimum margin (18px) a swaying frond can come within a few px of the writing column. Moss along the bottom edge can overlap a last text line when the reader scrolls back through old text.
+- Nature scenes (Rain, Autumn, Snow, Seaside, Meadow, Cherry Blossom, Bamboo, Jungle, Wisteria, Fern Grotto) frame the sheet with swaying foliage up to ~120px wide in the top corners, so it can sit behind the header title and buttons. They use the same `cqh` units; a few falling particles (and the seaside gulls) cross the writing column on purpose. With motion off or reduced motion they freeze in place rather than disappear. At night only the Meadow sits above the lamp mask, so its fireflies glow.
+- Soundscapes are synthesised live with Web Audio (no audio files) and go through the typewriter master bus, so the header mute and Master slider control them too. Rain drops, fire crackles and birdsong are scheduled with timers, so they get sparse while the tab is in the background.
+- Machine art and ribbons: artwork is a canvas pattern projected onto the shell (the model has no UVs), so motifs soften where the top meets the rounded sides. Ribbon bands find the shell's surface by ray casting, without changing the carriage shape. While ribbons flutter or art shimmers, the carriage canvas keeps rendering at about 35 fps. It stops when ambient motion is off, reduced motion is on, the tab is hidden, or wind is "Still". The left rail bow sits under the carriage when the carriage is parked at the start of a line.
+- Night: the lamp mask only covers the paper; the 8px side gutters beside the paper get a CSS dim on the garden layer instead of the lamp gradient.
+- Haptics use `navigator.vibrate(4)` and only appear where `"vibrate" in navigator` (not iOS Safari). Preference is in localStorage `paper-haptics`.
+- The toolbar no longer has text size buttons; size is in Settings > Paper (and the Quick > Paper shortcut).
+- Undo: Ctrl+Z did nothing in the test run, while Cmd+Z worked on macOS. The app relies on the textarea's built-in undo, which follows the platform's shortcut.
+- The unused six-forms GLB and the Blender sources now live in `design-sources/`, outside `public/`, so they are not deployed.
+- The carriage is 52 px wide so its body never leaves the 34 px default margins. A larger carriage needs wider margins.
+- Charms (P2) are not implemented.
+- Visual checks used SwiftShader (software WebGL) screenshots. Real GPU rendering and real-device mobile keyboards were not tested.
